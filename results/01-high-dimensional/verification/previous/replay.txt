@@ -1,0 +1,10 @@
+Dependency closure: 92530 constants, 73915 theorems
+Axioms: [Quot.sound, Classical.choice, propext]
+Kernel replay passed: KLS.klsConjecture
+Kernel replay passed: ConvexMix.boundary_verified
+Kernel replay passed: ConvexMix.gaussian_estimate
+Kernel replay passed: ConvexMix.Body.lemmaA_verified
+Kernel replay passed: ConvexMix.Body.theorem1_verified
+Kernel replay passed: ConvexMix.Body.theorem1_sharp_verified
+Kernel replay passed: ConvexMix.Body.corollary1_verified
+Kernel replay passed: ConvexMix.Body.wang_high_dimensional

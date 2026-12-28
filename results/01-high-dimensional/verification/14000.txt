@@ -1,0 +1,17 @@
+ConvexMix.Body.theorem2_14000_verified
+ConvexMix.Body.theorem2_sharp14000
+ConvexMix.Body.wang14000_verified
+ConvexMix.Body.realization14000
+ConvexMix.Body.lemma7_14000
+ConvexMix.Body.proposition2_14000
+ConvexMix.Body.partners14000
+ConvexMix.Body.threshold14000
+ConvexMix.Body.allDimensions14000
+ConvexMix.Body.finiteReduction14000
+ConvexMix.Body.poincare25_variance
+ConvexMix.Body.tilted14000
+ConvexMix.Body.untilted14000
+ConvexMix.Body.partners_law14000
+ConvexMix.Body.verified_gap25
+ConvexMix.Body.verified_volumeGap25
+KLS149963.universalPoincareUpper_lt_fifteen

@@ -1,0 +1,14 @@
+# Local build and editor files
+.DS_Store
+.lake/
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+*.olean.*
+/build/
+/.venv/
+/.vscode/
+/.idea/
+.env
+.env.*

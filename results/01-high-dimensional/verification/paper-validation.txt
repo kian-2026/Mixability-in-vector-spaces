@@ -1,0 +1,43 @@
+Python 3.9.6
+
+ PASS checks/check_tables.py
+PASS: Gaussian sum, first-step radius, two schedules and ten displayed margins
+
+ PASS checks/verify_explicit.py
+Gaussian length upper bound 0.588224218 < 0.59
+P=14, d0=9500, 1705 steps, B >= 703.83857720, cost <= 1285.71369617 (rounded for display)
+  integral of negative price beyond cutoff < 8.8686792e-06
+  partner density <= 1.07441464 (rounded for display)
+  u <= 1.00 from 0.00, p <= 0.05411403, delta <= 0.06300394, price margin >= 0.00216376 (rounded for display)
+P=25, d0=15000, 2807 steps, B >= 1066.62734098, cost <= 1996.51140162 (rounded for display)
+  integral of negative price beyond cutoff < 1.1144043e-05
+  partner density <= 1.05647021 (rounded for display)
+  u <= 1.00 from 0.00, p <= 0.04826282, delta <= 0.05854686, price margin >= 0.00465076 (rounded for display)
+P=14, d0=9000, 1637 steps, B >= 673.99766815, cost <= 1221.54482696 (rounded for display)
+  integral of negative price beyond cutoff < 8.6321385e-06
+  partner density <= 1.07619596 (rounded for display)
+  u <= 0.65 from 0.00, p <= 0.05476494, delta <= 0.06352727, price margin >= 0.00226262 (rounded for display)
+  u <= 0.68 from 0.65, p <= 0.05460013, delta <= 0.06343161, price margin >= 0.00209542 (rounded for display)
+  u <= 0.72 from 0.68, p <= 0.05414318, delta <= 0.06316562, price margin >= 0.00226507 (rounded for display)
+  u <= 0.80 from 0.72, p <= 0.05303450, delta <= 0.06251556, price margin >= 0.00286123 (rounded for display)
+  u <= 1.00 from 0.80, p <= 0.04905675, delta <= 0.06012544, price margin >= 0.00629008 (rounded for display)
+P=25, d0=14000, 2655 steps, B >= 992.76620006, cost <= 1851.68730257 (rounded for display)
+  integral of negative price beyond cutoff < 1.0766168e-05
+  partner density <= 1.05913526 (rounded for display)
+  u <= 0.65 from 0.00, p <= 0.05063538, delta <= 0.05952768, price margin >= 0.00094137 (rounded for display)
+  u <= 0.68 from 0.65, p <= 0.05044785, delta <= 0.05941735, price margin >= 0.00089490 (rounded for display)
+  u <= 0.72 from 0.68, p <= 0.04992789, delta <= 0.05911035, price margin >= 0.00124639 (rounded for display)
+  u <= 0.80 from 0.72, p <= 0.04866634, delta <= 0.05835879, price margin >= 0.00228613 (rounded for display)
+  u <= 1.00 from 0.80, p <= 0.04414009, delta <= 0.05557872, price margin >= 0.00716958 (rounded for display)
+All rational inequalities passed.
+
+ PASS checks/verify_mixing.py
+PASS: start -8 -15/2 round -8 final -9
+PASS: 16384 remainders, 512 leaves, 1020 distinct correction blocks, two terminal groups
+PASS: four replacement rows restore beta and add exactly 3p
+PASS: 100 rational residual steps, including all prefix mass and moment identities
+
+ PASS checks/verify_moments.py
+PASS: radial moments, covariance, cubic and angular identities (d=2..257)
+PASS: depth layer exponents, ratio 2**(2-d/4)
+All 4 scripts passed.

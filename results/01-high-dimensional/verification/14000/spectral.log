@@ -1,0 +1,7 @@
+Verified 2986 upstream files including 2955 Lean modules.
+Lean (version 4.35.0-rc3, arm64-apple-darwin24.6.0, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)
+ActualKLS149963Endpoints: 1651 modules, 1302 exact cached dependency matches, 349 other modules.
+Staged 1302 KLS500 modules. Validated 349 local receipts.
+'KLS149963.universalPoincareUpper_lt_fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Verified ActualKLS149963Endpoints in <work>/GSKLSbuild/lib

@@ -1,0 +1,9 @@
+'KLSConstantImprovement.LongPrefixWeightedProfileData.coefficient_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KLSConstantImprovement.LongPrefixWeightedProfileData.head_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'KLSConstantImprovement.LongPrefixWeightedProfileData.coefficient_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

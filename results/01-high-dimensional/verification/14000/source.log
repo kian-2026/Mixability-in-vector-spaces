@@ -1,0 +1,7 @@
+HongruZhao/KLS500 at c1a50992a81456849996deef2971d4a0b3190bdd
+SHA-256 OK for 1,714 Lean files, 3 project pins and 8 receipt or inventory files.
+Source closures including entry: KLS.FullVerification 1,374, FinalKLSRange 1,710, KLS500 1,711.
+Upstream records match the sources for 1,710 mathematical modules and 2 public entries.
+Upstream axiom logs OK for 22,017 declarations (19,686 theorems) and 5 public endpoints.
+KLS.klsConjecture and KLS500.cheeger197: Classical.choice, Quot.sound, propext.
+Scope: source and upstream receipt consistency only. Local compilation is checked separately.

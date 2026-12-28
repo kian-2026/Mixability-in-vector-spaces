@@ -1,0 +1,8 @@
+Modules: 223, local theorems (including internal): 3100, required entries: 155
+Deduplicated targets checked: 3101
+Repeated local declaration ConvexMix.Body.uniform.eq_1
+Repeated local declaration ConvexMix.Body.uniform.eq_1
+Unique local names: 3098
+Upstream target: KLS.klsConjecture
+Upstream target: KLS149963.universalPoincareUpper_lt_fifteen
+Upstream target: KLSConstantImprovement.OriginalQuartic13999Endpoint.universal_poincare_lt_fourteen

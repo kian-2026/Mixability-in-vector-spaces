@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+type: software
+title: "Mixability in vector spaces"
+message: "If you use the high-dimensional results or their Lean 4 formalization, please cite the manuscript below."
+authors:
+  - family-names: Fang
+    given-names: Qiyu
+  - family-names: Wu
+    given-names: Mingxuan
+repository-code: "https://github.com/kian-2026/Mixability-in-vector-spaces"
+preferred-citation:
+  type: unpublished
+  title: "Complete Mixability of High-Dimensional Convex Bodies"
+  authors:
+    - family-names: Fang
+      given-names: Qiyu
+    - family-names: Wu
+      given-names: Mingxuan
+  year: 2026
+  notes: "Unpublished manuscript."
+  url: "https://github.com/kian-2026/Mixability-in-vector-spaces/blob/main/results/01-high-dimensional/paper/Fang-Wu-High-Dimensional-Mixability.pdf"

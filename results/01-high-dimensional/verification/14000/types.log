@@ -1,0 +1,913 @@
+ConvexMix.Body.theorem1_verified {a b : ℝ} (ha : 0 < a) (ha' : a ≤ 1) (hb : 1 ≤ b) :
+  ∃ D,
+    ∀ d ≥ D,
+      ∀ (K : ConvexMix.Body d) (ν : MeasureTheory.Measure ↑K.K),
+        MeasureTheory.IsProbabilityMeasure ν →
+          ConvexMix.Centered K.coords ν → ConvexMix.Band K.uniform a b ν → ∀ n ≥ d + 1, K.Balanced n ν
+'ConvexMix.Body.theorem1_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.theorem1_sharp_verified :
+  ∃ D, ∀ d ≥ D, ∀ (n : ℕ), 0 < n → ((∀ (K : ConvexMix.Body d), K.Balanced n K.uniform) ↔ d + 1 ≤ n)
+'ConvexMix.Body.theorem1_sharp_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.wang_high_dimensional :
+  ∃ D,
+    ∀ d ≥ D,
+      ∀ (K : ConvexMix.Body d),
+        ∀ n ≥ d + 1,
+          ∃ Ω x P X,
+            MeasureTheory.IsProbabilityMeasure P ∧
+              (∀ (i : Fin n),
+                  Measurable (X i) ∧
+                    (∀ (ω : Ω), X i ω ∈ K.K) ∧
+                      MeasureTheory.Measure.map (X i) P =
+                        (MeasureTheory.volume K.K)⁻¹ • MeasureTheory.volume.restrict K.K) ∧
+                ∀ (ω : Ω), ∑ i, X i ω = ↑n • K.centroid
+'ConvexMix.Body.wang_high_dimensional' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.lemmaA_verified {a b : ℝ} (ha : 0 < a) (hb : 1 ≤ b) :
+  ∃ A,
+    0 < A ∧
+      ∃ D,
+        ∀ d ≥ D,
+          ∀ (K : ConvexMix.Body d) (k : ℕ),
+            d ≤ k →
+              k ≤ 2 * d + 1 →
+                ∀ (ν : MeasureTheory.Measure ↑K.K),
+                  MeasureTheory.IsProbabilityMeasure ν →
+                    ConvexMix.Centered K.coords ν →
+                      ConvexMix.Band K.uniform a b ν →
+                        ∃ P,
+                          MeasureTheory.IsProbabilityMeasure P ∧
+                            P.real (ConvexMix.success K.coords k)ᶜ ≤ A / ↑d ^ 6 ∧
+                              ∀ (i : Fin k),
+                                ConvexMix.Close K.uniform (A * ↑d ^ (-(1 / 8)))
+                                  (MeasureTheory.Measure.map (fun z => z i) P) ν
+'ConvexMix.Body.lemmaA_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.corollary1_verified {a b c : ℝ} (hc : 0 < c) (hca : c < a) (ha : a ≤ 1) (hb : 1 ≤ b) :
+  ∃ D,
+    ∀ d ≥ D,
+      ∀ (K : ConvexMix.Body d) (ν : MeasureTheory.Measure ↑K.K),
+        MeasureTheory.IsProbabilityMeasure ν →
+          ConvexMix.Centered K.coords ν →
+            ConvexMix.Band K.uniform a b ν →
+              ∀ n ≥ d + 1,
+                ∀ (f : ↑K.K → ℝ),
+                  MeasureTheory.Integrable f K.uniform →
+                    ConvexMix.Price.Feasible K.uniform K.coords n f →
+                      c * ConvexMix.Price.distance K.uniform K.coords f ≤ ∫ (x : ↑K.K), f x ∂ν ∧
+                        (∫ (x : ↑K.K), f x ∂ν = 0 ↔ ∃ v, f =ᵐ[K.uniform] ConvexMix.Price.linear K.coords v)
+'ConvexMix.Body.corollary1_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.theorem2_9000 {d n : ℕ} (K : ConvexMix.Body d) (hd : 9000 ≤ d) (hp : K.WhiteGap 14)
+  (hu : K.UntiltedEstimates 14 9000 0.27 673.9 1.8127) (hr : K.FourRowEstimates 14 9000 0.27 673.9 1.8127)
+  (hn : d + 1 ≤ n) : K.Balanced n K.uniform
+'ConvexMix.Body.theorem2_9000' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.theorem2_14000 {d n : ℕ} (K : ConvexMix.Body d) (hd : 14000 ≤ d) (hp : K.WhiteGap 25)
+  (hu : K.UntiltedEstimates 25 14000 0.24 992.7 1.8654) (hr : K.FourRowEstimates 25 14000 0.24 992.7 1.8654)
+  (hn : d + 1 ≤ n) : K.Balanced n K.uniform
+'ConvexMix.Body.theorem2_14000' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.boundary_verified : ConvexMix.BoundaryEstimate
+'ConvexMix.boundary_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.gaussian_estimate : ConvexMix.GaussianEstimate
+'ConvexMix.gaussian_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+KLS.klsConjecture : KLS.KLSConjecture
+'KLS.klsConjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.lemma1_interior {d : ℕ} (K : ConvexMix.Body d) {y : Fin d → ℝ} (hy : y ∈ interior K.K) :
+  ∃ Q v,
+    Q.K = K.K ∩ {z | v (z - y) ≤ 1} ∧
+      Q.K ⊆ K.K ∧
+        Q.centroid = y ∧
+          K.depth y ≤ MeasureTheory.volume.real Q.K / MeasureTheory.volume.real K.K ∧
+            ∀ (η : MeasureTheory.Measure (Fin d → ℝ)),
+              MeasureTheory.IsProbabilityMeasure η →
+                ∀ (D : ℝ),
+                  0 < D →
+                    η ≤ ENNReal.ofReal D • (MeasureTheory.volume K.K)⁻¹ • MeasureTheory.volume.restrict K.K →
+                      ∫ (x : Fin d → ℝ), x ∂η = y →
+                        1 / D ≤ MeasureTheory.volume.real Q.K / MeasureTheory.volume.real K.K
+'ConvexMix.Body.lemma1_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.lemma1_dominated {d : ℕ} (K : ConvexMix.Body d) {y : Fin d → ℝ} {η : MeasureTheory.Measure (Fin d → ℝ)}
+  [MeasureTheory.IsProbabilityMeasure η] {D : ℝ} (hD : 0 < D)
+  (hη : η ≤ ENNReal.ofReal D • (MeasureTheory.volume K.K)⁻¹ • MeasureTheory.volume.restrict K.K)
+  (hm : ∫ (x : Fin d → ℝ), x ∂η = y) :
+  y ∈ interior K.K ∧
+    ∃ Q,
+      Q.K ⊆ K.K ∧
+        Q.centroid = y ∧ max (K.depth y) (1 / D) ≤ MeasureTheory.volume.real Q.K / MeasureTheory.volume.real K.K
+'ConvexMix.Body.lemma1_dominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.reflectedReal_interior {d : ℕ} (K : ConvexMix.Body d) (hd : 0 < d) {t : ℝ} (ht : ↑d ≤ t) {x : Fin d → ℝ}
+  (hx : x ∈ interior K.K) : K.reflectedReal t x ∈ interior K.K
+'ConvexMix.Body.reflectedReal_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.reflected_small_depth {d : ℕ} (K : ConvexMix.Body d) (hd : 9000 ≤ d) {s : ℝ} (hs : 0 ≤ s)
+  (hu : s ≤ (↑d ^ 14)⁻¹) : K.uniform.real {x | K.atRayReal (↑d) x ≤ s} ≤ (60 * ↑d ^ 2 * √↑d * √√s) ^ d
+'ConvexMix.Body.reflected_small_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.depth_unconditional_real {d : ℕ} (K : ConvexMix.Body d) (hd : 9000 ≤ d) {t : ℝ} (ht : ↑d ≤ t) :
+  (∀ᵐ (i : ↑K.K) ∂K.uniform, 0 < K.atRayReal t i) ∧
+    MeasureTheory.Integrable (fun i => (K.atRayReal t i)⁻¹) K.uniform ∧
+      MeasureTheory.Integrable (fun i => (K.atRayReal t i)⁻¹ ^ 2) K.uniform ∧
+        ∫ (i : ↑K.K), (K.atRayReal t i)⁻¹ ^ 2 ∂K.uniform ≤ ConvexMix.Body.momentConstant (1 / 128) 4 (1 / 8)
+'ConvexMix.Body.depth_unconditional_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.depth_real_sup {d : ℕ} (K : ConvexMix.Body d) (hd : 9000 ≤ d) :
+  ⨆ t, ∫ (i : ↑K.K), (K.atRayReal (↑t) i)⁻¹ ^ 2 ∂K.uniform ≤ ConvexMix.Body.momentConstant (1 / 128) 4 (1 / 8)
+'ConvexMix.Body.depth_real_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.whiteGap_iff_optimal_le {d : ℕ} (K : ConvexMix.Body d) (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d))
+  {C : NNReal} (hi : ConvexMix.Geometry.Iso K.uniform (K.white L)) :
+  K.WhiteGap ↑C ↔ KLS.poincareConstant (MeasureTheory.Measure.map (K.white L) K.uniform) ≤ ↑C
+'ConvexMix.Body.whiteGap_iff_optimal_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.projection_fourth_le_nine {d : ℕ} (K : ConvexMix.Body d) (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d))
+  (hi : ConvexMix.Geometry.Iso K.uniform (K.white L)) (u : EuclideanSpace ℝ (Fin d)) (hu : ‖u‖ = 1) :
+  ∫ (x : ↑K.K), inner ℝ (K.white L x) u ^ 4 ∂K.uniform ≤ 9
+'ConvexMix.Body.projection_fourth_le_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.median_score {d : ℕ} (K : ConvexMix.Body d) (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d))
+  (hi : ConvexMix.Geometry.Iso K.uniform (K.white L)) (u : EuclideanSpace ℝ (Fin d)) (hu : ‖u‖ = 1) :
+  ConvexMix.DirectionalScore K.uniform (fun x => inner ℝ (K.white L x) u) 1.482 1.482
+'ConvexMix.Body.median_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.truncated_score {d : ℕ} (K : ConvexMix.Body d) (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d))
+  (hi : ConvexMix.Geometry.Iso K.uniform (K.white L)) (u : EuclideanSpace ℝ (Fin d)) (hu : ‖u‖ = 1) :
+  ConvexMix.DirectionalScore K.uniform (fun x => inner ℝ (K.white L x) u) 6.3 1.04
+'ConvexMix.Body.truncated_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.DensityPath.density_coupling {d : ℕ} {X : Type} [MeasurableSpace X] [MetricSpace X] [BorelSpace X]
+  [CompactSpace X] {μ ν : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure μ]
+  [MeasureTheory.IsProbabilityMeasure ν] {Y : X → EuclideanSpace ℝ (Fin d)} {P z : ℝ} (hd : 2 ≤ d) (hY : Continuous Y)
+  (inj : Function.Injective Y) (hp : 0 ≤ P) (hP : ConvexMix.Poincare μ Y P) {g : X → ℝ} (hg : MeasureTheory.MemLp g 2 μ)
+  (hz : 0 ≤ z) (hz1 : z ≤ 1) (hl : ∀ᵐ (x : X) ∂μ, -z ≤ g x) (hν : ν = μ.withDensity fun x => ENNReal.ofReal (1 + g x)) :
+  ∃ π,
+    MeasureTheory.IsProbabilityMeasure π ∧
+      π.fst = μ ∧
+        π.snd = ν ∧ ∫ (p : X × X), ‖Y p.1 - Y p.2‖ ^ 2 ∂π ≤ (4 * P * ∫ (x : X), g x ^ 2 ∂μ) / (1 + √(1 - z)) ^ 2
+'ConvexMix.DensityPath.density_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.depth_euclidean_min {d : ℕ} (K : ConvexMix.Body d) (hd : 0 < d) (y : Fin d → ℝ)
+  (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d)) :
+  IsLeast ((fun u => K.uniform.real {z | 0 ≤ inner ℝ u (L (↑z - y))}) '' Metric.sphere 0 1) (K.depth y)
+'ConvexMix.Body.depth_euclidean_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.depth_continuous {d : ℕ} (K : ConvexMix.Body d) (hd : 0 < d) : Continuous K.depth
+'ConvexMix.Body.depth_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.depth_quasiconcave {d : ℕ} (K : ConvexMix.Body d) : QuasiconcaveOn ℝ Set.univ K.depth
+'ConvexMix.Body.depth_quasiconcave' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.depth_pos_iff_interior {d : ℕ} (K : ConvexMix.Body d) (hd : 0 < d) (y : Fin d → ℝ) :
+  0 < K.depth y ↔ y ∈ interior K.K
+'ConvexMix.Body.depth_pos_iff_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.score_shift {d : ℕ} (K : ConvexMix.Body d) (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d))
+  (hi : ConvexMix.Geometry.Iso K.uniform (K.white L)) {α κ : ℝ} (hp : α = 1.482 ∧ κ = 1.482 ∨ α = 6.3 ∧ κ = 1.04)
+  (w : EuclideanSpace ℝ (Fin d)) :
+  ∃ g,
+    Measurable g ∧
+      ∫ (x : ↑K.K), g x ∂K.uniform = 0 ∧
+        (∀ (x : ↑K.K), |g x| ≤ α * ‖w‖) ∧
+          ∫ (x : ↑K.K), g x ^ 2 ∂K.uniform ≤ (κ * ‖w‖) ^ 2 ∧ ∫ (x : ↑K.K), g x • K.white L x ∂K.uniform = w
+'ConvexMix.Body.score_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.lemma5_gaussian {d l : ℕ} (K : ConvexMix.Body d) (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d))
+  (hd : 2 ≤ d) (hi : ConvexMix.Geometry.Iso K.uniform (K.white L))
+  (h : ConvexMix.SteinInput (MeasureTheory.Measure.map (K.white L) K.uniform)) (hl : 2000 ≤ l) :
+  ∃ Q,
+    MeasureTheory.IsProbabilityMeasure Q ∧
+      Q.fst = ProbabilityTheory.stdGaussian (EuclideanSpace ℝ (Fin d)) ∧
+        (Q.snd = MeasureTheory.Measure.pi fun x => K.uniform) ∧
+          ∫ (z : EuclideanSpace ℝ (Fin d) × (Fin l → ↑K.K)),
+              ‖ConvexMix.Group.rowSum (K.white L) z.2 - √↑l • z.1‖ ^ 2 ∂Q ≤
+            0.59 ^ 2 * ↑d
+'ConvexMix.Body.lemma5_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.lemma5_rows {d l k : ℕ} (K : ConvexMix.Body d) (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d))
+  (hd : 2 ≤ d) (hi : ConvexMix.Geometry.Iso K.uniform (K.white L))
+  (h : ConvexMix.SteinInput (MeasureTheory.Measure.map (K.white L) K.uniform)) (hl : 2000 ≤ l) (hk : 2000 ≤ k)
+  (hdiff : |↑l - ↑k| ≤ 1) :
+  ∃ P,
+    MeasureTheory.IsProbabilityMeasure P ∧
+      (P.fst = MeasureTheory.Measure.pi fun x => K.uniform) ∧
+        (P.snd = MeasureTheory.Measure.pi fun x => K.uniform) ∧
+          (∫ (z : (Fin l → ↑K.K) × (Fin k → ↑K.K)),
+                ‖ConvexMix.Group.rowSum (K.white L) z.1 + ConvexMix.Group.rowSum (K.white L) z.2‖ ^ 2 ∂P) /
+              4 ≤
+            0.35 * ↑d
+'ConvexMix.Body.lemma5_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.lemma6_shift {d : ℕ} (K : ConvexMix.Body d) (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d))
+  {P α κ z : ℝ} (hd : 2 ≤ d) (hi : ConvexMix.Geometry.Iso K.uniform (K.white L)) (hp : 0 ≤ P)
+  (hP : ConvexMix.Poincare K.uniform (K.white L) P) (hpair : α = 1.482 ∧ κ = 1.482 ∨ α = 6.3 ∧ κ = 1.04) (hz1 : z ≤ 1) :
+  ∃ R,
+    ProbabilityTheory.IsMarkovKernel R ∧
+      ∀ (w : { w // α * ‖w‖ ≤ z }),
+        have π := K.uniform.compProd (R.comap (Prod.mk w) ⋯);
+        MeasureTheory.IsProbabilityMeasure π ∧
+          π.fst = K.uniform ∧
+            ∫ (p : ↑K.K × ↑K.K), K.white L p.2 - K.white L p.1 ∂π = ↑w ∧
+              ∫ (p : ↑K.K × ↑K.K), ‖K.white L p.1 - K.white L p.2‖ ^ 2 ∂π ≤
+                  4 * P * κ ^ 2 / (1 + √(1 - z)) ^ 2 * ‖↑w‖ ^ 2 ∧
+                ∃ g,
+                  Measurable g ∧
+                    ∫ (x : ↑K.K), g x ∂K.uniform = 0 ∧
+                      (∀ᵐ (x : ↑K.K) ∂K.uniform, |g x| ≤ α * ‖↑w‖) ∧
+                        ∫ (x : ↑K.K), g x ^ 2 ∂K.uniform ≤ (κ * ‖↑w‖) ^ 2 ∧
+                          π.snd = K.uniform.withDensity fun x => ENNReal.ofReal (1 + g x)
+'ConvexMix.Body.lemma6_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.DensityPath.price_coupling {d : ℕ} {X : Type} [MeasurableSpace X] [MetricSpace X] [BorelSpace X]
+  [CompactSpace X] {μ ν : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure μ]
+  [MeasureTheory.IsProbabilityMeasure ν] {Y : X → EuclideanSpace ℝ (Fin d)} {P u : ℝ} (hd : 2 ≤ d) (hY : Continuous Y)
+  (inj : Function.Injective Y) (hp : 0 ≤ P) (hP : ConvexMix.Poincare μ Y P) (hu : 0 ≤ u) (hu1 : u ≤ 1)
+  (h : ConvexMix.Band μ (u ^ 2) (1 + u ^ 2) ν) :
+  ∃ π,
+    MeasureTheory.IsProbabilityMeasure π ∧
+      π.fst = μ ∧ π.snd = ν ∧ ∫ (p : X × X), ‖Y p.1 - Y p.2‖ ^ 2 ∂π ≤ P * ConvexMix.tilt u
+'ConvexMix.DensityPath.price_coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.DensityPath.lemma6_cost {d : ℕ} {X : Type} [MeasurableSpace X] [MetricSpace X] [BorelSpace X] [CompactSpace X]
+  {μ : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure μ] {Y : X → EuclideanSpace ℝ (Fin d)} {P z : ℝ}
+  (hd : 2 ≤ d) (hY : Continuous Y) (inj : Function.Injective Y) (hp : 0 ≤ P) (hP : ConvexMix.Poincare μ Y P) {g : X → ℝ}
+  (hg : MeasureTheory.MemLp g 2 μ) (hg0 : ∫ (x : X), g x ∂μ = 0) (hz : 0 ≤ z) (hz1 : z ≤ 1)
+  (hl : ∀ᵐ (x : X) ∂μ, -z ≤ g x) :
+  ∃ π,
+    MeasureTheory.IsProbabilityMeasure π ∧
+      π.fst = μ ∧
+        (π.snd = μ.withDensity fun x => ENNReal.ofReal (1 + g x)) ∧
+          ∫ (p : X × X), ‖Y p.1 - Y p.2‖ ^ 2 ∂π ≤ (4 * P * ∫ (x : X), g x ^ 2 ∂μ) / (1 + √(1 - z)) ^ 2
+'ConvexMix.DensityPath.lemma6_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.DensityPath.recover_contrast {X : Type} [MeasurableSpace X] [MetricSpace X] [BorelSpace X] [CompactSpace X]
+  {μ ν : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure μ] [MeasureTheory.IsProbabilityMeasure ν]
+  {a G : ℝ} (ha : 0 ≤ a) (ha1 : a ≤ 1) (h : ConvexMix.Band μ (1 - a) (1 + a) ν)
+  (hc : ConvexMix.DensityPath.Contrast μ ν G) :
+  ∃ g,
+    Measurable g ∧
+      ∫ (x : X), g x ∂μ = 0 ∧
+        (∀ᵐ (x : X) ∂μ, |g x| ≤ a) ∧ ∫ (x : X), g x ^ 2 ∂μ ≤ G ∧ ν = μ.withDensity fun x => ENNReal.ofReal (1 + g x)
+'ConvexMix.DensityPath.recover_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Stein.sharp_sum {d l : ℕ} {μ : MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))}
+  [MeasureTheory.IsProbabilityMeasure μ] (hd : 2 ≤ d) (hl : 2000 ≤ l) (hc : ∃ S, IsCompact S ∧ μ Sᶜ = 0)
+  {T : EuclideanSpace ℝ (Fin d) → Matrix (Fin d) (Fin d) ℝ} (hi : ConvexMix.Geometry.Iso μ id)
+  (hLp : MeasureTheory.MemLp T 2 μ) (hsym : ∀ᵐ (x : EuclideanSpace ℝ (Fin d)) ∂μ, (T x).IsHermitian)
+  (hI : ∫ (x : EuclideanSpace ℝ (Fin d)), T x ∂μ = 1)
+  (htrace :
+    ∀ (H : Matrix (Fin d) (Fin d) ℝ),
+      H.PosSemidef → ∫ (x : EuclideanSpace ℝ (Fin d)), (H * T x * H * T x).trace ∂μ ≤ 2 * (H ^ 2).trace)
+  (hibp : ConvexMix.Stein.MatrixIBP μ T) :
+  ConvexMix.transportSq (MeasureTheory.Measure.map ConvexMix.normalizedSum (ConvexMix.Stein.iid μ l))
+      (ProbabilityTheory.stdGaussian (EuclideanSpace ℝ (Fin d))) <
+    ↑(0.59 ^ 2 * ↑d / ↑l)
+'ConvexMix.Stein.sharp_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Stein.sum_speed {d l : ℕ} {μ : MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))}
+  [MeasureTheory.IsProbabilityMeasure μ] (hl : 2000 ≤ l) {T : EuclideanSpace ℝ (Fin d) → Matrix (Fin d) (Fin d) ℝ}
+  (hm : MeasureTheory.MemLp id 2 μ) (hi : ConvexMix.Geometry.Iso μ id) (hLp : MeasureTheory.MemLp T 2 μ)
+  (hsym : ∀ᵐ (x : EuclideanSpace ℝ (Fin d)) ∂μ, (T x).IsHermitian) (hI : ∫ (x : EuclideanSpace ℝ (Fin d)), T x ∂μ = 1)
+  (htrace :
+    ∀ (H : Matrix (Fin d) (Fin d) ℝ),
+      H.PosSemidef → ∫ (x : EuclideanSpace ℝ (Fin d)), (H * T x * H * T x).trace ∂μ ≤ 2 * (H ^ 2).trace)
+  (hibp : ConvexMix.Stein.MatrixIBP μ T) :
+  ConvexMix.Stein.SpeedBound (MeasureTheory.Measure.map ConvexMix.normalizedSum (ConvexMix.Stein.iid μ l))
+    (ProbabilityTheory.stdGaussian (EuclideanSpace ℝ (Fin d))) ↑l
+'ConvexMix.Stein.sum_speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Stein.speed_transport59 {d : ℕ} {l : ℝ} {μ ν : MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))}
+  [MeasureTheory.IsProbabilityMeasure μ] [MeasureTheory.IsProbabilityMeasure ν] (hd : 2 ≤ d) (hl : 2000 ≤ l)
+  (hm : MeasureTheory.MemLp id 2 μ) (hn : MeasureTheory.MemLp id 2 ν) (hv : ConvexMix.Stein.SpeedBound μ ν l) :
+  ConvexMix.transportSq μ ν < ↑(0.59 ^ 2 * ↑d / l)
+'ConvexMix.Stein.speed_transport59' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.SteinMoments.matrix_bounds {d : ℕ} {X : Type} [MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure μ] {T : X → Matrix (Fin d) (Fin d) ℝ} (hLp : MeasureTheory.MemLp T 2 μ)
+  (hs : ∀ᵐ (x : X) ∂μ, (T x).IsHermitian) (hI : ∫ (x : X), T x ∂μ = 1)
+  (h : ∀ (H : Matrix (Fin d) (Fin d) ℝ), H.PosSemidef → ∫ (x : X), (H * T x * H * T x).trace ∂μ ≤ 2 * (H ^ 2).trace) :
+  ∫ (x : X), ((T x - 1) ^ 2).trace ∂μ ≤ ↑d ∧ ((∫ (x : X), (T x - 1) ^ 2 ∂μ) ^ 2).trace ≤ ↑d
+'ConvexMix.SteinMoments.matrix_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.four_rows {d D : ℕ} {P F B C : ℝ} (K : ConvexMix.Body d) (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d))
+  (hd : 9000 ≤ d) (hi : ConvexMix.Geometry.Iso K.uniform (K.white L)) (hp : 0 ≤ P)
+  (hP : ConvexMix.Poincare K.uniform (K.white L) P)
+  (h : ConvexMix.SteinInput (MeasureTheory.Measure.map (K.white L) K.uniform)) (hF : 0 ≤ F) (hF' : 1 - F ≤ 0.995) :
+  K.FourRowEstimates P D F B C
+'ConvexMix.Body.four_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.untilted_rows {d D : ℕ} {P F B C : ℝ} (K : ConvexMix.Body d) (hd : 9000 ≤ d) (hp : 0 ≤ P)
+  (h :
+    ∀ (Q : ConvexMix.Body d),
+      Q.K ⊆ K.K →
+        ∃ L,
+          ConvexMix.Geometry.Iso Q.uniform (Q.white L) ∧
+            ConvexMix.Poincare Q.uniform (Q.white L) P ∧
+              ConvexMix.SteinInput (MeasureTheory.Measure.map (Q.white L) Q.uniform))
+  (hF' : 1 - F ≤ 0.995) : K.UntiltedEstimates P D F B C
+'ConvexMix.Body.untilted_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.four_rows_transport {d D : ℕ} {P F B C : ℝ} (K : ConvexMix.Body d)
+  (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d)) (hd : 9000 ≤ d) (hi : ConvexMix.Geometry.Iso K.uniform (K.white L))
+  (hp : 0 ≤ P) (hP : ConvexMix.Poincare K.uniform (K.white L) P)
+  (h : ConvexMix.RowTransport (MeasureTheory.Measure.map (K.white L) K.uniform)) (hF : 0 ≤ F) (hF' : 1 - F ≤ 0.995) :
+  K.FourRowEstimates P D F B C
+'ConvexMix.Body.four_rows_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.untilted_rows_transport {d D : ℕ} {P F B C : ℝ} (K : ConvexMix.Body d) (hd : 9000 ≤ d) (hp : 0 ≤ P)
+  (h :
+    ∀ (Q : ConvexMix.Body d),
+      Q.K ⊆ K.K →
+        ∃ L,
+          ConvexMix.Geometry.Iso Q.uniform (Q.white L) ∧
+            ConvexMix.Poincare Q.uniform (Q.white L) P ∧
+              ConvexMix.RowTransport (MeasureTheory.Measure.map (Q.white L) Q.uniform))
+  (hF' : 1 - F ≤ 0.995) : K.UntiltedEstimates P D F B C
+'ConvexMix.Body.untilted_rows_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.build_completed {d D n l t : ℕ} {P Q F B C : ℝ} (K : ConvexMix.Body d)
+  (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d)) (hd : 2 ≤ d) (hi : ConvexMix.Geometry.Iso K.uniform (K.white L))
+  (hp : 0 ≤ P) (hP : ConvexMix.Poincare K.uniform (K.white L) P) (s : ConvexMix.Schedule.RowPlan P D F B C n)
+  (hdn : d ≤ n) {ξ : MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))} [MeasureTheory.IsProbabilityMeasure ξ]
+  (hS : MeasureTheory.MemLp id 2 ξ) (ho : (∫ (x : EuclideanSpace ℝ (Fin d)), ‖x‖ ^ 2 ∂ξ) / 4 ≤ 0.35 * ↑d)
+  {σ : MeasureTheory.Measure ↑K.K} [MeasureTheory.IsProbabilityMeasure σ] {π : MeasureTheory.Measure (↑K.K × ↑K.K)}
+  [MeasureTheory.IsProbabilityMeasure π] (hμ : π.fst = K.uniform) (hσ : π.snd = σ)
+  (hz : ∫ (z : ↑K.K × ↑K.K), K.white L z.2 - K.white L z.1 ∂π = 0)
+  (hc : ∫ (z : ↑K.K × ↑K.K), ‖K.white L z.2 - K.white L z.1‖ ^ 2 ∂π ≤ P * Q) (ht : ↑t ≤ F * ↑n / 4)
+  (hl : s.costs.length + t + 2 ≤ l) :
+  Nonempty
+    (ConvexMix.Schedule.Completed K.uniform σ (K.white L) ξ l t s.costs (ConvexMix.variance P Q F * ↑n / s.radius ^ 2))
+'ConvexMix.Body.build_completed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.explicit9000 {d n : ℕ} (K : ConvexMix.Body d) (hd : 9000 ≤ d) (h : ConvexMix.Body.ExplicitInput d 14)
+  (hn : d + 1 ≤ n) : K.Balanced n K.uniform
+'ConvexMix.Body.explicit9000' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.explicit14000 {d n : ℕ} (K : ConvexMix.Body d) (hd : 14000 ≤ d) (h : ConvexMix.Body.ExplicitInput d 25)
+  (hn : d + 1 ≤ n) : K.Balanced n K.uniform
+'ConvexMix.Body.explicit14000' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.explicit9000_sharp {d n : ℕ} (hd : 9000 ≤ d) (h : ConvexMix.Body.ExplicitInput d 14) (hn : 0 < n) :
+  (∀ (Q : ConvexMix.Body d), Q.Balanced n Q.uniform) ↔ d + 1 ≤ n
+'ConvexMix.Body.explicit9000_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.explicit14000_sharp {d n : ℕ} (hd : 14000 ≤ d) (h : ConvexMix.Body.ExplicitInput d 25) (hn : 0 < n) :
+  (∀ (Q : ConvexMix.Body d), Q.Balanced n Q.uniform) ↔ d + 1 ≤ n
+'ConvexMix.Body.explicit14000_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.wang9000 {d n : ℕ} (K : ConvexMix.Body d) (hd : 9000 ≤ d) (h : ConvexMix.Body.ExplicitInput d 14)
+  (hn : d + 1 ≤ n) :
+  ∃ Ω x P X,
+    MeasureTheory.IsProbabilityMeasure P ∧
+      (∀ (i : Fin n),
+          Measurable (X i) ∧
+            (∀ (ω : Ω), X i ω ∈ K.K) ∧
+              MeasureTheory.Measure.map (X i) P = (MeasureTheory.volume K.K)⁻¹ • MeasureTheory.volume.restrict K.K) ∧
+        ∀ (ω : Ω), ∑ i, X i ω = ↑n • K.centroid
+'ConvexMix.Body.wang9000' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.wang14000 {d n : ℕ} (K : ConvexMix.Body d) (hd : 14000 ≤ d) (h : ConvexMix.Body.ExplicitInput d 25)
+  (hn : d + 1 ≤ n) :
+  ∃ Ω x P X,
+    MeasureTheory.IsProbabilityMeasure P ∧
+      (∀ (i : Fin n),
+          Measurable (X i) ∧
+            (∀ (ω : Ω), X i ω ∈ K.K) ∧
+              MeasureTheory.Measure.map (X i) P = (MeasureTheory.volume K.K)⁻¹ • MeasureTheory.volume.restrict K.K) ∧
+        ∀ (ω : Ω), ∑ i, X i ω = ↑n • K.centroid
+'ConvexMix.Body.wang14000' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.transport9000 {d n : ℕ} (K : ConvexMix.Body d) (hd : 9000 ≤ d) (h : ConvexMix.Body.TransportInput d 14)
+  (hn : d + 1 ≤ n) : K.Balanced n K.uniform
+'ConvexMix.Body.transport9000' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.transport14000 {d n : ℕ} (K : ConvexMix.Body d) (hd : 14000 ≤ d) (h : ConvexMix.Body.TransportInput d 25)
+  (hn : d + 1 ≤ n) : K.Balanced n K.uniform
+'ConvexMix.Body.transport14000' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.wang_iff_balanced {d n : ℕ} (K : ConvexMix.Body d) : K.Wang n ↔ K.Balanced n K.uniform
+'ConvexMix.Body.wang_iff_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.SteinInput.iff_positive_trace {d : ℕ} {μ : MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))} :
+  ConvexMix.SteinInput μ ↔
+    ∃ T,
+      MeasureTheory.AEStronglyMeasurable T μ ∧
+        (∀ᵐ (x : EuclideanSpace ℝ (Fin d)) ∂μ, (T x).IsHermitian) ∧
+          (∀ (v : EuclideanSpace ℝ (Fin d)), ConvexMix.Stein.Identity μ id v fun x => (Matrix.toEuclideanLin (T x)) v) ∧
+            ConvexMix.Stein.PositiveTraceBound μ T
+'ConvexMix.SteinInput.iff_positive_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.strong_stein {d : ℕ} {μ : MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))} (ha : KLS.admissibleMeasure μ)
+  (h : KLS.HasSmoothBoundedStronglyConvexDensity μ) : ConvexMix.SteinInput μ
+'ConvexMix.strong_stein' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Stein.transport_limit.{u_1} {d : ℕ} (hd : 2 ≤ d) {ι : Type u_1} {l : Filter ι} [l.NeBot]
+  {m n : ι → MeasureTheory.ProbabilityMeasure (EuclideanSpace ℝ (Fin d))}
+  {μ ν : MeasureTheory.ProbabilityMeasure (EuclideanSpace ℝ (Fin d))} {a : ι → ℝ} {A : ℝ}
+  (hm : Filter.Tendsto m l (nhds μ)) (hn : Filter.Tendsto n l (nhds ν)) (ha : Filter.Tendsto a l (nhds A))
+  (hi : MeasureTheory.MemLp id 2 ↑μ) (hj : MeasureTheory.MemLp id 2 ↑ν)
+  (h : ∀ᶠ (i : ι) in l, ConvexMix.transportSq ↑(m i) ↑(n i) ≤ ↑(a i)) : ConvexMix.transportSq ↑μ ↑ν ≤ ↑A
+'ConvexMix.Stein.transport_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.SteinLimit.row_transport {d : ℕ} (K : ConvexMix.Body d) (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d))
+  (hd : 2 ≤ d) (h : ConvexMix.SteinLimit (MeasureTheory.Measure.map (K.white L) K.uniform)) :
+  ConvexMix.RowTransport (MeasureTheory.Measure.map (K.white L) K.uniform)
+'ConvexMix.SteinLimit.row_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Schedule.Seed.simultaneous {d : ℕ} {X : Type} [MeasurableSpace X] [StandardBorelSpace X]
+  {μ : MeasureTheory.Measure X} {Y : X → EuclideanSpace ℝ (Fin d)} {len : Fin 4 → ℕ} {H : Fin 4 → Type}
+  [(i : Fin 4) → MeasurableSpace (H i)] [∀ (i : Fin 4), StandardBorelSpace (H i)] (S : ConvexMix.Schedule.Seed μ Y len)
+  (ρ : (i : Fin 4) → MeasureTheory.Measure (H i)) [∀ (i : Fin 4), MeasureTheory.IsProbabilityMeasure (ρ i)]
+  (g : (i : Fin 4) → H i → EuclideanSpace ℝ (Fin d) × (Fin (len i) → X))
+  (hg : ∀ (i : Fin 4), MeasureTheory.MeasurePreserving (g i) (ρ i) ((S.ξ i).prod (MeasureTheory.Measure.pi fun x => μ)))
+  (B : (i : Fin 4) → Set (H i)) (hb : ∀ (i : Fin 4), MeasurableSet (B i)) (out : (i : Fin 4) → H i → Fin (len i) → X)
+  (ho :
+    ∀ (i : Fin 4),
+      ∀ᵐ (h : H i) ∂ρ i,
+        h ∉ B i → ConvexMix.Group.rowSum Y (out i h) = ConvexMix.Group.rowSum Y (g i h).2 - (1 / 2) • (g i h).1) :
+  ∃ Ω x P Z A,
+    MeasureTheory.IsProbabilityMeasure P ∧
+      (∀ (i : Fin 4), MeasureTheory.MeasurePreserving (Z i) P (ρ i)) ∧
+        MeasurableSet A ∧
+          P.real A ≤ ∑ i, (ρ i).real (B i) ∧ ∀ᵐ (w : Ω) ∂P, w ∉ A → ∑ i, ConvexMix.Group.rowSum Y (out i (Z i w)) = 0
+'ConvexMix.Schedule.Seed.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Schedule.Step.correction {d : ℕ} (K : ConvexMix.Body d) (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d))
+  {P b r c : ℝ} (hd : 2 ≤ d) (hi : ConvexMix.Geometry.Iso K.uniform (K.white L)) (hp : 0 ≤ P)
+  (hP : ConvexMix.Poincare K.uniform (K.white L) P) (st : ConvexMix.Schedule.Step P r b c) :
+  Nonempty (ConvexMix.Schedule.Correction K.uniform (K.white L) r b c)
+'ConvexMix.Schedule.Step.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Schedule.Route.run {Ω : Type} [MeasurableSpace Ω] {xs : List ℝ} {P t b u : ℝ} {d : ℕ} [StandardBorelSpace Ω]
+  (K : ConvexMix.Body d) (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d)) (hd : 2 ≤ d)
+  (hi : ConvexMix.Geometry.Iso K.uniform (K.white L)) (hp : 0 ≤ P) (hP : ConvexMix.Poincare K.uniform (K.white L) P)
+  (route : ConvexMix.Schedule.Route P xs t b) (ρ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure ρ]
+  (v : Ω → EuclideanSpace ℝ (Fin d)) (hv : Measurable v) (hu : ∫ (w : Ω), ConvexMix.Schedule.charge b (v w) ∂ρ ≤ u) :
+  Nonempty (ConvexMix.Schedule.Transcript K.uniform (K.white L) ρ v xs t u)
+'ConvexMix.Schedule.Route.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.volume_transport {d : ℕ} (K : ConvexMix.Body d) (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d))
+  (hd : 2 ≤ d) (hi : ConvexMix.Geometry.Iso K.uniform (K.white L)) :
+  ConvexMix.RowTransport (MeasureTheory.Measure.map (K.white L) K.uniform)
+'ConvexMix.Body.volume_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.volume_transports {d : ℕ} (hd : 2 ≤ d) : ConvexMix.Body.WhiteTransport d
+'ConvexMix.Body.volume_transports' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.lemma5_volume {d l : ℕ} (K : ConvexMix.Body d) (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d))
+  (hd : 2 ≤ d) (hi : ConvexMix.Geometry.Iso K.uniform (K.white L)) (hl : 2000 ≤ l) :
+  ∃ Q,
+    MeasureTheory.IsProbabilityMeasure Q ∧
+      Q.fst = ProbabilityTheory.stdGaussian (EuclideanSpace ℝ (Fin d)) ∧
+        (Q.snd = MeasureTheory.Measure.pi fun x => K.uniform) ∧
+          ∫ (z : EuclideanSpace ℝ (Fin d) × (Fin l → ↑K.K)),
+              ‖ConvexMix.Group.rowSum (K.white L) z.2 - √↑l • z.1‖ ^ 2 ∂Q ≤
+            0.59 ^ 2 * ↑d
+'ConvexMix.Body.lemma5_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.lemma5_pair {d l k : ℕ} (K : ConvexMix.Body d) (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d))
+  (hd : 2 ≤ d) (hi : ConvexMix.Geometry.Iso K.uniform (K.white L)) (hl : 2000 ≤ l) (hk : 2000 ≤ k)
+  (hdiff : |↑l - ↑k| ≤ 1) :
+  ∃ P,
+    MeasureTheory.IsProbabilityMeasure P ∧
+      (P.fst = MeasureTheory.Measure.pi fun x => K.uniform) ∧
+        (P.snd = MeasureTheory.Measure.pi fun x => K.uniform) ∧
+          (∫ (z : (Fin l → ↑K.K) × (Fin k → ↑K.K)),
+                ‖ConvexMix.Group.rowSum (K.white L) z.1 + ConvexMix.Group.rowSum (K.white L) z.2‖ ^ 2 ∂P) /
+              4 ≤
+            0.35 * ↑d
+'ConvexMix.Body.lemma5_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.lemma5_volume_positive {d l : ℕ} (K : ConvexMix.Body d) (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d))
+  (hd : 1 ≤ d) (hi : ConvexMix.Geometry.Iso K.uniform (K.white L)) (hl : 2000 ≤ l) :
+  ∃ Q,
+    MeasureTheory.IsProbabilityMeasure Q ∧
+      Q.fst = ProbabilityTheory.stdGaussian (EuclideanSpace ℝ (Fin d)) ∧
+        (Q.snd = MeasureTheory.Measure.pi fun x => K.uniform) ∧
+          ∫ (z : EuclideanSpace ℝ (Fin d) × (Fin l → ↑K.K)),
+              ‖ConvexMix.Group.rowSum (K.white L) z.2 - √↑l • z.1‖ ^ 2 ∂Q ≤
+            0.59 ^ 2 * ↑d
+'ConvexMix.Body.lemma5_volume_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.lemma5_pair_positive {d l k : ℕ} (K : ConvexMix.Body d) (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d))
+  (hd : 1 ≤ d) (hi : ConvexMix.Geometry.Iso K.uniform (K.white L)) (hl : 2000 ≤ l) (hk : 2000 ≤ k)
+  (hdiff : |↑l - ↑k| ≤ 1) :
+  ∃ P,
+    MeasureTheory.IsProbabilityMeasure P ∧
+      (P.fst = MeasureTheory.Measure.pi fun x => K.uniform) ∧
+        (P.snd = MeasureTheory.Measure.pi fun x => K.uniform) ∧
+          (∫ (z : (Fin l → ↑K.K) × (Fin k → ↑K.K)),
+                ‖ConvexMix.Group.rowSum (K.white L) z.1 + ConvexMix.Group.rowSum (K.white L) z.2‖ ^ 2 ∂P) /
+              4 ≤
+            0.35 * ↑d
+'ConvexMix.Body.lemma5_pair_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.proposition2 {d D n : ℕ} {P Q F B C : ℝ} (K : ConvexMix.Body d)
+  (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d)) (hd : 9000 ≤ d) (hi : ConvexMix.Geometry.Iso K.uniform (K.white L))
+  (hp : 0 ≤ P) (hP : ConvexMix.Poincare K.uniform (K.white L) P) (hn : d + 1 ≤ n) (hD : 0 < D) (hDd : D ≤ d)
+  (hB : 0 < B) (hF : 0 ≤ F) (hF' : 1 - F ≤ 0.995) (s : ConvexMix.Schedule.RowPlan P D F B C n)
+  {σ : MeasureTheory.Measure ↑K.K} [MeasureTheory.IsProbabilityMeasure σ] {π : MeasureTheory.Measure (↑K.K × ↑K.K)}
+  [MeasureTheory.IsProbabilityMeasure π] (hμ : π.fst = K.uniform) (hσ : π.snd = σ)
+  (hz : ∫ (z : ↑K.K × ↑K.K), K.white L z.2 - K.white L z.1 ∂π = 0)
+  (hc : ∫ (z : ↑K.K × ↑K.K), ‖K.white L z.2 - K.white L z.1‖ ^ 2 ∂π ≤ P * Q) (hQ : 0 ≤ Q) :
+  ∃ G,
+    G.Q.real G.A ≤ 4 * ConvexMix.variance P Q F * ↑D / B ^ 2 ∧
+      ∑ i, ∫ (w : G.Ω), (G.slot i).F.bill w ∂G.Q ≤ 4 * C * √(ConvexMix.variance P Q F * ↑n) + 8
+'ConvexMix.Body.proposition2' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.proposition2_partners {d D n m : ℕ} {P F B C : ℝ} (K : ConvexMix.Body d)
+  (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d)) (hd : 9000 ≤ d) (hi : ConvexMix.Geometry.Iso K.uniform (K.white L))
+  (hp : 0 ≤ P) (hP : ConvexMix.Poincare K.uniform (K.white L) P) (hn : d + 1 ≤ n) (hD : 0 < D) (hDd : D ≤ d)
+  (hB : 0 < B) (hC : 0 ≤ C) (hF' : 1 - F ≤ 0.995) (s : ConvexMix.Schedule.RowPlan P D F B C n)
+  (cap : ConvexMix.Schedule.PartnerCap (↑D) B C) (hm : 0.995 * ↑n ≤ ↑m) :
+  ∃ q,
+    MeasureTheory.IsProbabilityMeasure q ∧
+      ∀ (S : Set ↑K.K), MeasurableSet S → ∑ i, q.real (ConvexMix.ev i ⁻¹' S) ≤ ↑m * 1.08 * K.uniform.real S
+'ConvexMix.Body.proposition2_partners' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.lemma7_gap {d n : ℕ} {P : ℝ} (K : ConvexMix.Body d) (hr : ConvexMix.AnchorTail.Range d P)
+  (h : ConvexMix.Body.VolumeGap d P) (hn : d + 1 ≤ n) (hn' : n ≤ 2 * d + 1) {f : ↑K.K → ℝ}
+  (hf : K.NormalizedPrice n f) : ∫ (x : ↑K.K), max (max (-f x) 0 - 2.52 * √↑d) 0 ∂K.uniform < 1 / 20000
+'ConvexMix.Body.lemma7_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.sharp9000_gap {d n : ℕ} (hd : 9000 ≤ d) (h : ConvexMix.Body.VolumeGap d 14) (hn : 0 < n) :
+  (∀ (Q : ConvexMix.Body d), Q.Wang n) ↔ d + 1 ≤ n
+'ConvexMix.Body.sharp9000_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.sharp14000_gap {d n : ℕ} (hd : 14000 ≤ d) (h : ConvexMix.Body.VolumeGap d 25) (hn : 0 < n) :
+  (∀ (Q : ConvexMix.Body d), Q.Wang n) ↔ d + 1 ≤ n
+'ConvexMix.Body.sharp14000_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.stein_limit {d : ℕ} (K : ConvexMix.Body d) (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d))
+  (hi : ConvexMix.Geometry.Iso K.uniform (K.white L)) :
+  ConvexMix.SteinLimit (MeasureTheory.Measure.map (K.white L) K.uniform)
+'ConvexMix.Body.stein_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.lemma4_repair :
+  ∃ D,
+    ∀ d ≥ D,
+      ∀ (K : ConvexMix.Body d) (m : ℕ),
+        d ≤ m →
+          m ≤ 2 * d →
+            ∀ (β : MeasureTheory.Measure ↑K.K),
+              MeasureTheory.IsFiniteMeasure β →
+                β.AbsolutelyContinuous K.uniform →
+                  MeasureTheory.Integrable (fun x => (K.atRay m x)⁻¹) β →
+                    ∃ R γ,
+                      MeasureTheory.IsFiniteMeasure R ∧
+                        R.real Set.univ = ↑(m + 1) * β.real Set.univ ∧
+                          MeasureTheory.IsFiniteMeasure γ ∧
+                            γ.real Set.univ = ↑m * β.real Set.univ ∧
+                              ∀ (s : Set ↑K.K),
+                                MeasurableSet s →
+                                  ConvexMix.marg R s = β.real s + γ.real s ∧
+                                    γ.real s ≤ (2 * ↑m * ∫ (x : ↑K.K), (K.atRay m x)⁻¹ ∂β) * K.uniform.real s
+'ConvexMix.Body.lemma4_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.lemma3_shift :
+  ∃ c,
+    0 < c ∧
+      ∀ (d : ℕ),
+        1 ≤ d →
+          ∀ (K : ConvexMix.Body d) (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d)),
+            ConvexMix.Geometry.Iso K.uniform (K.white L) →
+              ∀ {a b R : ℝ},
+                0 < a →
+                  0 < R →
+                    8 * R ≤ a * (1 / 128) ^ 3 →
+                      ∀ (ν : MeasureTheory.Measure ↑K.K),
+                        MeasureTheory.IsProbabilityMeasure ν →
+                          ConvexMix.Band K.uniform a b ν →
+                            ∃ W,
+                              ProbabilityTheory.IsMarkovKernel W ∧
+                                ∀ (w : ↑(Metric.closedBall 0 R)),
+                                  ConvexMix.Group.OneMove K.uniform ν (K.white L) (4 * R / (1 / 128) ^ 3)
+                                    (8 * (c * √(Real.log (2 * ↑d))) * R / (a * (1 / 128) ^ 3)) (↑w)
+                                    (ν.compProd (W.comap (Prod.mk w) ⋯))
+'ConvexMix.Body.lemma3_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.theorem1_ambient {a b : ℝ} (ha : 0 < a) (ha' : a ≤ 1) (hb : 1 ≤ b) :
+  ∃ D,
+    ∀ d ≥ D,
+      ∀ (K : ConvexMix.Body d) (ν : MeasureTheory.Measure (Fin d → ℝ)),
+        MeasureTheory.IsProbabilityMeasure ν →
+          ENNReal.ofReal a • K.ambientUniform ≤ ν →
+            ν ≤ ENNReal.ofReal b • K.ambientUniform →
+              ∫ (x : Fin d → ℝ), x ∂ν = K.centroid →
+                ∀ n ≥ d + 1,
+                  ∃ Ω x P X,
+                    MeasureTheory.IsProbabilityMeasure P ∧
+                      (∀ (i : Fin n),
+                          Measurable (X i) ∧ (∀ (ω : Ω), X i ω ∈ K.K) ∧ MeasureTheory.Measure.map (X i) P = ν) ∧
+                        ∀ (ω : Ω), ∑ i, X i ω = ↑n • K.centroid
+'ConvexMix.Body.theorem1_ambient' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.prescribed_on_body {d : ℕ} (K : ConvexMix.Body d) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
+  (ν : MeasureTheory.Measure (Fin d → ℝ)) [MeasureTheory.IsProbabilityMeasure ν]
+  (hl : ENNReal.ofReal a • K.ambientUniform ≤ ν) (hu : ν ≤ ENNReal.ofReal b • K.ambientUniform)
+  (hm : ∫ (x : Fin d → ℝ), x ∂ν = K.centroid) :
+  ∃ t,
+    MeasureTheory.IsProbabilityMeasure t ∧
+      MeasureTheory.Measure.map Subtype.val t = ν ∧ ConvexMix.Centered K.coords t ∧ ConvexMix.Band K.uniform a b t
+'ConvexMix.Body.prescribed_on_body' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.cylinderLaw_uniform {d : ℕ} (K : ConvexMix.Body d) : K.cylinderLaw K.uniform = K.cylinder.uniform
+'ConvexMix.Body.cylinderLaw_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.project_count_band {d e n : ℕ} {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hde : d ≤ e)
+  (h :
+    ∀ (Q : ConvexMix.Body e) (ν : MeasureTheory.Measure ↑Q.K),
+      MeasureTheory.IsProbabilityMeasure ν →
+        ConvexMix.Centered Q.coords ν → ConvexMix.Band Q.uniform a b ν → Q.Balanced n ν)
+  (K : ConvexMix.Body d) (ν : MeasureTheory.Measure ↑K.K) :
+  MeasureTheory.IsProbabilityMeasure ν → ConvexMix.Centered K.coords ν → ConvexMix.Band K.uniform a b ν → K.Balanced n ν
+'ConvexMix.Body.project_count_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.wang_critical_iff :
+  (∀ d ≥ 1, ∀ (K : ConvexMix.Body d), K.Balanced (d + 1) K.uniform) ↔
+    ∀ d ≥ 1, ∀ (K : ConvexMix.Body d), ∀ n ≥ d + 1, K.Balanced n K.uniform
+'ConvexMix.Body.wang_critical_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.critical_one (K : ConvexMix.Body 1) : K.Balanced 2 K.uniform
+'ConvexMix.Body.critical_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.theorem1_projection_verified {a b : ℝ} (ha : 0 < a) (ha' : a ≤ 1) (hb : 1 ≤ b) :
+  ∃ D,
+    ∀ (d : ℕ) (K : ConvexMix.Body d) (ν : MeasureTheory.Measure ↑K.K),
+      MeasureTheory.IsProbabilityMeasure ν →
+        ConvexMix.Centered K.coords ν → ConvexMix.Band K.uniform a b ν → ∀ n ≥ max (d + 1) (D + 1), K.Balanced n ν
+'ConvexMix.Body.theorem1_projection_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.threshold_bounds_verified :
+  ∃ D,
+    (∀ (d : ℕ),
+        d + 1 ≤ ConvexMix.Body.mixabilityThreshold d ∧ ConvexMix.Body.mixabilityThreshold d ≤ max (d + 1) (D + 1)) ∧
+      ∀ d ≥ D, ConvexMix.Body.mixabilityThreshold d = d + 1
+'ConvexMix.Body.threshold_bounds_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.threshold_isLeast_verified (d : ℕ) :
+  IsLeast (ConvexMix.Body.countThresholds d) (ConvexMix.Body.mixabilityThreshold d)
+'ConvexMix.Body.threshold_isLeast_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.finite_endpoint_reduction_verified :
+  ∃ D,
+    (∀ d ≥ D, ∀ (K : ConvexMix.Body d), K.Balanced (d + 1) K.uniform) ∧
+      ((∀ d ≥ 2, d < D → ∀ (K : ConvexMix.Body d), K.Balanced (d + 1) K.uniform) ↔
+        ∀ d ≥ 1, ∀ (K : ConvexMix.Body d), ∀ n ≥ d + 1, K.Balanced n K.uniform)
+'ConvexMix.Body.finite_endpoint_reduction_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.simplex_uniform_cyclic (d : ℕ) :
+  (ConvexMix.Body.simplex d).Balanced (d + 1) (ConvexMix.Body.simplex d).uniform
+'ConvexMix.Body.simplex_uniform_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.simplex_cyclic_mix {d : ℕ} (T : Affine.Simplex ℝ (Fin d → ℝ) d) :
+  (ConvexMix.Body.vertexBody T).Wang (d + 1)
+'ConvexMix.Body.simplex_cyclic_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.simplex_minimum {d : ℕ} (T : Affine.Simplex ℝ (Fin d → ℝ) d) {n : ℕ} (hn : 0 < n)
+  {ν : MeasureTheory.Measure ↑(ConvexMix.Body.vertexBody T).K} (hν : ν.support = Set.univ)
+  (h : (ConvexMix.Body.vertexBody T).MixAt n ν ((ConvexMix.Body.vertexBody T).lawMean ν)) :
+  1 ≤
+    ↑n * Finset.univ.inf' ⋯ fun i => ((ConvexMix.Body.vertexBasis T).coord i) ((ConvexMix.Body.vertexBody T).lawMean ν)
+'ConvexMix.Body.simplex_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.simplex_center_forced {d : ℕ} (T : Affine.Simplex ℝ (Fin d → ℝ) d)
+  {ν : MeasureTheory.Measure ↑(ConvexMix.Body.vertexBody T).K} (hν : ν.support = Set.univ)
+  (h : (ConvexMix.Body.vertexBody T).MixAt (d + 1) ν ((ConvexMix.Body.vertexBody T).lawMean ν)) :
+  (ConvexMix.Body.vertexBody T).lawMean ν = (ConvexMix.Body.vertexBody T).centroid
+'ConvexMix.Body.simplex_center_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.simplex_tilt_obstruction {d : ℕ} (T : Affine.Simplex ℝ (Fin d → ℝ) d) (hd : 0 < d) {δ : ℝ} (hδ : 0 < δ) :
+  have B := ConvexMix.Body.vertexBody T;
+  ∃ f,
+    Continuous f ∧
+      (∀ (x : ↑B.K), 0 < f x ∧ |f x - 1| < δ) ∧
+        ∃ ν,
+          (ν = B.uniform.withDensity fun x => ENNReal.ofReal (f x)) ∧
+            MeasureTheory.IsProbabilityMeasure ν ∧
+              ν.support = Set.univ ∧ B.lawMean ν ≠ B.centroid ∧ ∀ (m : Fin d → ℝ), ¬B.MixAt (d + 1) ν m
+'ConvexMix.Body.simplex_tilt_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.SimplexFrame.tilted_mean {d : ℕ} {K : ConvexMix.Body d} (S : K.SimplexFrame) (i : Fin (d + 1)) {ε : ℝ}
+  (hε : 0 ≤ ε) (he : ε ≤ 1) :
+  S.coord i (K.lawMean (S.tilted i ε)) - S.coord i K.centroid =
+    ε * ProbabilityTheory.variance (fun x => S.coord i ↑x) K.uniform
+'ConvexMix.Body.SimplexFrame.tilted_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.strong_stein_positive {d : ℕ} {μ : MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))}
+  (ha : KLS.admissibleMeasure μ) (h : KLS.HasSmoothBoundedStronglyConvexDensity μ) : ConvexMix.PositiveStein μ
+'ConvexMix.strong_stein_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.positive_stein_approx {d : ℕ} {μ : MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))}
+  (ha : KLS.admissibleMeasure μ) (h : KLS.HasSmoothBoundedConvexDensity μ) :
+  ∃ ν,
+    Filter.Tendsto ν Filter.atTop (nhds ⟨μ, ⋯⟩) ∧
+      ∀ (i : ℕ), KLS.admissibleMeasure ↑(ν i) ∧ ConvexMix.PositiveStein ↑(ν i)
+'ConvexMix.positive_stein_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.positive_stein {d : ℕ} (K : ConvexMix.Body d) (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d))
+  (hi : ConvexMix.Geometry.Iso K.uniform (K.white L)) :
+  ConvexMix.PositiveStein (MeasureTheory.Measure.map (K.white L) K.uniform)
+'ConvexMix.Body.positive_stein' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.stein_input {d : ℕ} (K : ConvexMix.Body d) (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d))
+  (hi : ConvexMix.Geometry.Iso K.uniform (K.white L)) :
+  ConvexMix.SteinInput (MeasureTheory.Measure.map (K.white L) K.uniform)
+'ConvexMix.Body.stein_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.DensityPath.lemma6_cost_positive {d : ℕ} {X : Type} [MeasurableSpace X] [MetricSpace X] [BorelSpace X]
+  [CompactSpace X] {μ : MeasureTheory.Measure X} [MeasureTheory.IsProbabilityMeasure μ]
+  {Y : X → EuclideanSpace ℝ (Fin d)} {P z : ℝ} (hY : Continuous Y) (inj : Function.Injective Y) (hp : 0 ≤ P)
+  (hP : ConvexMix.Poincare μ Y P) {g : X → ℝ} (hg : MeasureTheory.MemLp g 2 μ) (hg0 : ∫ (x : X), g x ∂μ = 0)
+  (hz : 0 ≤ z) (hz1 : z ≤ 1) (hl : ∀ᵐ (x : X) ∂μ, -z ≤ g x) :
+  ∃ π,
+    MeasureTheory.IsProbabilityMeasure π ∧
+      π.fst = μ ∧
+        (π.snd = μ.withDensity fun x => ENNReal.ofReal (1 + g x)) ∧
+          ∫ (p : X × X), ‖Y p.1 - Y p.2‖ ^ 2 ∂π ≤ (4 * P * ∫ (x : X), g x ^ 2 ∂μ) / (1 + √(1 - z)) ^ 2
+'ConvexMix.DensityPath.lemma6_cost_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.lemma6_shift_positive {d : ℕ} (K : ConvexMix.Body d) (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d))
+  {P α κ z : ℝ} (hi : ConvexMix.Geometry.Iso K.uniform (K.white L)) (hp : 0 ≤ P)
+  (hP : ConvexMix.Poincare K.uniform (K.white L) P) (hpair : α = 1.482 ∧ κ = 1.482 ∨ α = 6.3 ∧ κ = 1.04) (hz1 : z ≤ 1) :
+  ∃ R,
+    ProbabilityTheory.IsMarkovKernel R ∧
+      ∀ (w : { w // α * ‖w‖ ≤ z }),
+        have π := K.uniform.compProd (R.comap (Prod.mk w) ⋯);
+        MeasureTheory.IsProbabilityMeasure π ∧
+          π.fst = K.uniform ∧
+            ∫ (p : ↑K.K × ↑K.K), K.white L p.2 - K.white L p.1 ∂π = ↑w ∧
+              ∫ (p : ↑K.K × ↑K.K), ‖K.white L p.1 - K.white L p.2‖ ^ 2 ∂π ≤
+                  4 * P * κ ^ 2 / (1 + √(1 - z)) ^ 2 * ‖↑w‖ ^ 2 ∧
+                ∃ g,
+                  Measurable g ∧
+                    ∫ (x : ↑K.K), g x ∂K.uniform = 0 ∧
+                      (∀ᵐ (x : ↑K.K) ∂K.uniform, |g x| ≤ α * ‖↑w‖) ∧
+                        ∫ (x : ↑K.K), g x ^ 2 ∂K.uniform ≤ (κ * ‖↑w‖) ^ 2 ∧
+                          π.snd = K.uniform.withDensity fun x => ENNReal.ofReal (1 + g x)
+'ConvexMix.Body.lemma6_shift_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Schedule.Ticket.conditional {X Ω : Type} [MeasurableSpace X] [MeasurableSpace Ω]
+  {μ σ : MeasureTheory.Measure X} {ρ : MeasureTheory.Measure Ω} (T : ConvexMix.Schedule.Ticket μ σ ρ)
+  [MeasureTheory.IsProbabilityMeasure ρ] :
+  Measurable T.F.bill ∧
+    ∀ (f : X → ℝ) (M : ℝ),
+      Measurable f →
+        (∀ (x : X), ‖f x‖ ≤ M) → (fun w => ∫ (x : X), f x ∂T.F.κ w) =ᵐ[ρ] ρ[fun w => f (T.F.output w) | T.F.past]
+'ConvexMix.Schedule.Ticket.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Schedule.Ticket.increment {X Ω : Type} [MeasurableSpace X] [MeasurableSpace Ω] {μ σ : MeasureTheory.Measure X}
+  {ρ : MeasureTheory.Measure Ω} (T : ConvexMix.Schedule.Ticket μ σ ρ) [MetricSpace X] [BorelSpace X] [CompactSpace X]
+  [MeasureTheory.IsProbabilityMeasure μ] (h : T.tag = false) (w : Ω) :
+  0 ≤ T.F.bill w ∧
+    T.F.bill w ≤ 1 ∧
+      ∃ g,
+        Measurable g ∧
+          ∫ (x : X), g x ∂μ = 0 ∧
+            (∀ᵐ (x : X) ∂μ, |g x| ≤ T.F.bill w) ∧ T.F.κ w = μ.withDensity fun x => ENNReal.ofReal (1 + g x)
+'ConvexMix.Schedule.Ticket.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.proposition2_tilted_rows {d n D : ℕ} {B C P F Q : ℝ} (K : ConvexMix.Body d)
+  (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d)) (hd : 9000 ≤ d) (hi : ConvexMix.Geometry.Iso K.uniform (K.white L))
+  (hp : 0 ≤ P) (hP : ConvexMix.Poincare K.uniform (K.white L) P) (hn : d + 1 ≤ n) (hD : 0 < D) (hDd : D ≤ d)
+  (hB : 0 < B) (hF : 0 ≤ F) (hF' : 1 - F ≤ 0.995) (s : ConvexMix.Schedule.RowPlan P D F B C n)
+  {σ : MeasureTheory.Measure ↑K.K} [MeasureTheory.IsProbabilityMeasure σ] {π : MeasureTheory.Measure (↑K.K × ↑K.K)}
+  [MeasureTheory.IsProbabilityMeasure π] (hμ : π.fst = K.uniform) (hσ : π.snd = σ)
+  (hz : ∫ (z : ↑K.K × ↑K.K), K.white L z.2 - K.white L z.1 ∂π = 0)
+  (hc : ∫ (z : ↑K.K × ↑K.K), ‖K.white L z.2 - K.white L z.1‖ ^ 2 ∂π ≤ P * Q) (hQ : 0 ≤ Q) :
+  Nonempty (K.PredictiveRows L σ n ⌊F * ↑n / 4⌋₊ D (ConvexMix.variance P Q F) B C ↑n)
+'ConvexMix.Body.proposition2_tilted_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.proposition2_untilted_rows {d n m D : ℕ} {B C P F : ℝ} (K : ConvexMix.Body d)
+  (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d)) (hd : 9000 ≤ d) (hi : ConvexMix.Geometry.Iso K.uniform (K.white L))
+  (hp : 0 ≤ P) (hP : ConvexMix.Poincare K.uniform (K.white L) P) (hn : d + 1 ≤ n) (hD : 0 < D) (hDd : D ≤ d)
+  (hB : 0 < B) (hF' : 1 - F ≤ 0.995) (s : ConvexMix.Schedule.RowPlan P D F B C n) (hm : 0.995 * ↑n ≤ ↑m) :
+  Nonempty (K.PredictiveRows L K.uniform m 0 D 0.35 B C ↑n)
+'ConvexMix.Body.proposition2_untilted_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Price.norming_function {X : Type} [MeasurableSpace X] {μ : MeasureTheory.Measure X}
+  [MeasureTheory.IsProbabilityMeasure μ] {d : ℕ} {u : Fin d → X → ℝ} {f : X → ℝ}
+  (hu : ∀ (i : Fin d), MeasureTheory.Integrable (u i) μ) (hf : MeasureTheory.Integrable f μ) :
+  ∃ h,
+    Measurable h ∧
+      (∀ᵐ (x : X) ∂μ, |h x| ≤ 1) ∧
+        (∀ (i : Fin d), ∫ (x : X), h x * u i x ∂μ = 0) ∧ ∫ (x : X), h x * f x ∂μ = ConvexMix.Price.distance μ u f
+'ConvexMix.Price.norming_function' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Price.norming_sign {X : Type} [MeasurableSpace X] {μ : MeasureTheory.Measure X} {f h : X → ℝ}
+  (hf : MeasureTheory.Integrable f μ) (hm : Measurable h) (hb : ∀ᵐ (x : X) ∂μ, |h x| ≤ 1)
+  (he : ∫ (x : X), h x * f x ∂μ = ∫ (x : X), |f x| ∂μ) : ∀ᵐ (x : X) ∂μ, (f x < 0 → h x = -1) ∧ (0 < f x → h x = 1)
+'ConvexMix.Price.norming_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.tilted_price_exact {d n : ℕ} {K : ConvexMix.Body d} {f : ↑K.K → ℝ} (hf : K.NormalizedPrice n f) :
+  ∃ h u σ,
+    Measurable h ∧
+      (∀ᵐ (x : ↑K.K) ∂K.uniform, |h x| ≤ 1) ∧
+        (∀ (i : Fin d), ∫ (x : ↑K.K), h x * K.coords i x ∂K.uniform = 0) ∧
+          ∫ (x : ↑K.K), h x * f x ∂K.uniform = 1 ∧
+            (∀ᵐ (x : ↑K.K) ∂K.uniform, (f x < 0 → h x = -1) ∧ (0 < f x → h x = 1)) ∧
+              0 ≤ u ∧
+                u ≤ 1 ∧
+                  u ^ 2 = (1 + ∫ (x : ↑K.K), h x ∂K.uniform) / 2 ∧
+                    (σ = K.uniform.withDensity fun x => ENNReal.ofReal (1 + (∫ (y : ↑K.K), h y ∂K.uniform - h x) / 2)) ∧
+                      K.TiltedPrice f u σ ∧ ∫ (x : ↑K.K), max (-f x) 0 ∂σ = (1 + u ^ 2) / 2
+'ConvexMix.Body.tilted_price_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.balanced_iff_continuous {d n : ℕ} {K : ConvexMix.Body d} {ν : MeasureTheory.Measure ↑K.K}
+  [MeasureTheory.IsProbabilityMeasure ν] (hn : 0 < n) :
+  K.Balanced n ν ↔ ∀ (f : ↑K.K → ℝ), Continuous f → ∃ r, ∑ i, f (ConvexMix.ev i r) ≤ ↑n * ∫ (x : ↑K.K), f x ∂ν
+'ConvexMix.Body.balanced_iff_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.balanced_iff_no_separator {d n : ℕ} {K : ConvexMix.Body d} (hn : 0 < n) :
+  K.Balanced n K.uniform ↔ ¬∃ g, K.NormalizedPrice n g
+'ConvexMix.Body.balanced_iff_no_separator' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.balanced_iff_feasible {d n : ℕ} {K : ConvexMix.Body d} {ν : MeasureTheory.Measure ↑K.K}
+  [MeasureTheory.IsProbabilityMeasure ν] (hn : 0 < n) (hac : ν.AbsolutelyContinuous K.uniform) :
+  K.Balanced n ν ↔
+    ∀ (g : ↑K.K → ℝ),
+      MeasureTheory.Integrable g ν → ConvexMix.Price.Feasible K.uniform K.coords n g → 0 ≤ ∫ (x : ↑K.K), g x ∂ν
+'ConvexMix.Body.balanced_iff_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.corollary1_strict {a b c : ℝ} (hc : 0 < c) (hca : c < a) (ha : a ≤ 1) (hb : 1 ≤ b) :
+  ∃ D,
+    ∀ d ≥ D,
+      ∀ (K : ConvexMix.Body d) (ν : MeasureTheory.Measure ↑K.K),
+        MeasureTheory.IsProbabilityMeasure ν →
+          ConvexMix.Centered K.coords ν →
+            ConvexMix.Band K.uniform a b ν →
+              ∀ n ≥ d + 1,
+                ∀ (f : ↑K.K → ℝ),
+                  MeasureTheory.Integrable f K.uniform →
+                    ConvexMix.Price.Feasible K.uniform K.coords n f →
+                      (¬∃ v, f =ᵐ[K.uniform] ConvexMix.Price.linear K.coords v) →
+                        0 < ConvexMix.Price.distance K.uniform K.coords f ∧
+                          0 < c * ConvexMix.Price.distance K.uniform K.coords f ∧
+                            c * ConvexMix.Price.distance K.uniform K.coords f ≤ ∫ (x : ↑K.K), f x ∂ν
+'ConvexMix.Body.corollary1_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.volume_constant_optimal : IsLUB ConvexMix.Body.volumeConstants 1
+'ConvexMix.Body.volume_constant_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.corollary1_L1 {a b c : ℝ} (hc : 0 < c) (hca : c < a) (ha : a ≤ 1) (hb : 1 ≤ b) :
+  ∃ D,
+    ∀ d ≥ D,
+      ∀ (K : ConvexMix.Body d) (ν : MeasureTheory.Measure ↑K.K),
+        MeasureTheory.IsProbabilityMeasure ν →
+          ConvexMix.Centered K.coords ν →
+            ConvexMix.Band K.uniform a b ν →
+              ∀ n ≥ d + 1,
+                ∀ (F : ↥(MeasureTheory.Lp ℝ 1 K.uniform)),
+                  ConvexMix.Price.AdmissibleClass K.uniform K.coords n F →
+                    ∀ (f : ↑K.K → ℝ),
+                      f =ᵐ[K.uniform] ↑↑F →
+                        MeasureTheory.Integrable f ν ∧
+                          ∫ (x : ↑K.K), f x ∂ν = ∫ (x : ↑K.K), ↑↑F x ∂ν ∧
+                            ConvexMix.Price.distance K.uniform K.coords f =
+                                ConvexMix.Price.distance K.uniform K.coords ↑↑F ∧
+                              c * ConvexMix.Price.distance K.uniform K.coords f ≤ ∫ (x : ↑K.K), f x ∂ν ∧
+                                (∫ (x : ↑K.K), f x ∂ν = 0 ↔ ∃ v, f =ᵐ[K.uniform] ConvexMix.Price.linear K.coords v)
+'ConvexMix.Body.corollary1_L1' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Price.Feasible.congr_ae.{u_1} {X : Type u_1} [MeasurableSpace X] {μ : MeasureTheory.Measure X} {d n : ℕ}
+  {u : Fin d → X → ℝ} {f g : X → ℝ} (h : ConvexMix.Price.Feasible μ u n f) (he : f =ᵐ[μ] g) :
+  ConvexMix.Price.Feasible μ u n g
+'ConvexMix.Price.Feasible.congr_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Price.distance_congr_ae.{u_1} {X : Type u_1} [MeasurableSpace X] {μ : MeasureTheory.Measure X} {d : ℕ}
+  {u : Fin d → X → ℝ} {f g : X → ℝ} (he : f =ᵐ[μ] g) : ConvexMix.Price.distance μ u f = ConvexMix.Price.distance μ u g
+'ConvexMix.Price.distance_congr_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.aggregate_jensen {d n : ℕ} {K : ConvexMix.Body d} {ν : MeasureTheory.Measure ↑K.K}
+  [MeasureTheory.IsProbabilityMeasure ν] {Ω : Type} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {X : Fin n → Ω → ↑K.K}
+  (hX : ∀ (i : Fin n), MeasureTheory.MeasurePreserving (X i) P ν) {Φ : (Fin d → ℝ) → ℝ} (hΦ : ConvexOn ℝ Set.univ Φ) :
+  Φ (↑n • K.lawMean ν) ≤ ∫ (ω : Ω), Φ (ConvexMix.Body.aggregate X ω) ∂P
+'ConvexMix.Body.aggregate_jensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.aggregate_strict_iff {d n : ℕ} {K : ConvexMix.Body d} {ν : MeasureTheory.Measure ↑K.K}
+  [MeasureTheory.IsProbabilityMeasure ν] {Ω : Type} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {X : Fin n → Ω → ↑K.K}
+  (hX : ∀ (i : Fin n), MeasureTheory.MeasurePreserving (X i) P ν) {Φ : (Fin d → ℝ) → ℝ}
+  (hΦ : StrictConvexOn ℝ Set.univ Φ) :
+  ∫ (ω : Ω), Φ (ConvexMix.Body.aggregate X ω) ∂P = Φ (↑n • K.lawMean ν) ↔
+    ∀ᵐ (ω : Ω) ∂P, ConvexMix.Body.aggregate X ω = ↑n • K.lawMean ν
+'ConvexMix.Body.aggregate_strict_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.aggregate_quadratic_iff {d n : ℕ} {K : ConvexMix.Body d} {ν : MeasureTheory.Measure ↑K.K}
+  [MeasureTheory.IsProbabilityMeasure ν] {Ω : Type} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {X : Fin n → Ω → ↑K.K}
+  (hX : ∀ (i : Fin n), MeasureTheory.MeasurePreserving (X i) P ν) :
+  ∫ (ω : Ω), ConvexMix.Body.quadraticLoss (ConvexMix.Body.aggregate X ω) ∂P =
+      ConvexMix.Body.quadraticLoss (↑n • K.lawMean ν) ↔
+    ∀ᵐ (ω : Ω) ∂P, ∑ i, ↑(X i ω) = ↑n • K.lawMean ν
+'ConvexMix.Body.aggregate_quadratic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.aggregate_all_iff {d n : ℕ} {K : ConvexMix.Body d} {ν : MeasureTheory.Measure ↑K.K}
+  [MeasureTheory.IsProbabilityMeasure ν] {Ω : Type} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {X : Fin n → Ω → ↑K.K}
+  (hX : ∀ (i : Fin n), MeasureTheory.MeasurePreserving (X i) P ν) :
+  (∀ (Φ : (Fin d → ℝ) → ℝ),
+      ConvexOn ℝ Set.univ Φ → ∫ (ω : Ω), Φ (ConvexMix.Body.aggregate X ω) ∂P = Φ (↑n • K.lawMean ν)) ↔
+    ∀ᵐ (ω : Ω) ∂P, ∑ i, ↑(X i ω) = ↑n • K.lawMean ν
+'ConvexMix.Body.aggregate_all_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.equation_eleven {d : ℕ} (K : ConvexMix.Body d) (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d))
+  (hi : ConvexMix.Geometry.Iso K.uniform (K.white L)) :
+  have μ := MeasureTheory.Measure.map (K.white L) K.uniform;
+  (∃ T,
+      Measurable T ∧
+        MeasureTheory.MemLp T 2 μ ∧
+          (∀ (x : EuclideanSpace ℝ (Fin d)), (T x).PosSemidef) ∧
+            (∀ (f : EuclideanSpace ℝ (Fin d) → ℝ),
+                ContDiff ℝ 1 f →
+                  MeasureTheory.Integrable (fun x => f x • x) μ ∧
+                    MeasureTheory.Integrable (fun x => (Matrix.toEuclideanLin (T x)) (gradient f x)) μ ∧
+                      ∫ (x : EuclideanSpace ℝ (Fin d)), f x • x ∂μ =
+                        ∫ (x : EuclideanSpace ℝ (Fin d)), (Matrix.toEuclideanLin (T x)) (gradient f x) ∂μ) ∧
+              ∀ (H : Matrix (Fin d) (Fin d) ℝ),
+                H.PosSemidef →
+                  MeasureTheory.Integrable (fun x => (H * T x * H * T x).trace) μ ∧
+                    ∫ (x : EuclideanSpace ℝ (Fin d)), (H * T x * H * T x).trace ∂μ ≤ 2 * (H ^ 2).trace) ∧
+    ∀ (u : EuclideanSpace ℝ (Fin d)),
+      ‖u‖ = 1 →
+        MeasureTheory.Integrable (fun x => inner ℝ x u ^ 4) μ ∧ ∫ (x : EuclideanSpace ℝ (Fin d)), inner ℝ x u ^ 4 ∂μ ≤ 9
+'ConvexMix.Body.equation_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.numerical_partners {d m : ℕ} {P : ℝ} (K : ConvexMix.Body d) (hr : ConvexMix.AnchorTail.Range d P)
+  (h : ConvexMix.Body.VolumeGap d P) (hm : d ≤ m) :
+  ∃ t, ConvexMix.Mix K.coords m t ∧ ∀ (S : Set ↑K.K), MeasurableSet S → t.real S ≤ 2 * K.uniform.real S
+'ConvexMix.Body.numerical_partners' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.numerical_repair {d m : ℕ} {P : ℝ} (K : ConvexMix.Body d) (hr : ConvexMix.AnchorTail.Range d P)
+  (h : ConvexMix.Body.VolumeGap d P) (hm : d ≤ m) (β : MeasureTheory.Measure ↑K.K) :
+  MeasureTheory.IsFiniteMeasure β →
+    β.AbsolutelyContinuous K.uniform →
+      MeasureTheory.Integrable (fun x => (K.atRay m x)⁻¹) β →
+        ∃ R γ,
+          MeasureTheory.IsFiniteMeasure R ∧
+            R.real Set.univ = ↑(m + 1) * β.real Set.univ ∧
+              MeasureTheory.IsFiniteMeasure γ ∧
+                γ.real Set.univ = ↑m * β.real Set.univ ∧
+                  ∀ (s : Set ↑K.K),
+                    MeasurableSet s →
+                      ConvexMix.marg R s = β.real s + γ.real s ∧
+                        γ.real s ≤ (2 * ↑m * ∫ (x : ↑K.K), (K.atRay m x)⁻¹ ∂β) * K.uniform.real s
+'ConvexMix.Body.numerical_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.theorem2_14000_verified {d n : ℕ} (K : ConvexMix.Body d) (hd : 14000 ≤ d) (hn : d + 1 ≤ n) :
+  K.Balanced n K.uniform
+'ConvexMix.Body.theorem2_14000_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.theorem2_sharp14000 {d n : ℕ} (hd : 14000 ≤ d) (hn : 0 < n) :
+  (∀ (Q : ConvexMix.Body d), Q.Wang n) ↔ d + 1 ≤ n
+'ConvexMix.Body.theorem2_sharp14000' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.wang14000_verified {d n : ℕ} (K : ConvexMix.Body d) (hd : 14000 ≤ d) (hn : d + 1 ≤ n) : K.Wang n
+'ConvexMix.Body.wang14000_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.realization14000 {d n : ℕ} (K : ConvexMix.Body d) (hd : 14000 ≤ d) (hn : d + 1 ≤ n) :
+  ∃ Ω x P X,
+    MeasureTheory.IsProbabilityMeasure P ∧
+      (∀ (i : Fin n),
+          Measurable (X i) ∧
+            (∀ (ω : Ω), X i ω ∈ K.K) ∧
+              MeasureTheory.Measure.map (X i) P = (MeasureTheory.volume K.K)⁻¹ • MeasureTheory.volume.restrict K.K) ∧
+        ∀ (ω : Ω), ∑ i, X i ω = ↑n • K.centroid
+'ConvexMix.Body.realization14000' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.lemma7_14000 {d n : ℕ} (K : ConvexMix.Body d) (hd : 14000 ≤ d) (hn : d + 1 ≤ n) (hn' : n ≤ 2 * d + 1)
+  {f : ↑K.K → ℝ} (hf : K.NormalizedPrice n f) : ∫ (x : ↑K.K), max (max (-f x) 0 - 2.52 * √↑d) 0 ∂K.uniform < 1 / 20000
+'ConvexMix.Body.lemma7_14000' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.proposition2_14000 {d : ℕ} (K : ConvexMix.Body d) (hd : 14000 ≤ d) :
+  K.FourRowEstimates 25 14000 0.24 992.7 1.8654
+'ConvexMix.Body.proposition2_14000' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.partners14000 {d : ℕ} (K : ConvexMix.Body d) (hd : 14000 ≤ d) :
+  K.UntiltedEstimates 25 14000 0.24 992.7 1.8654
+'ConvexMix.Body.partners14000' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.threshold14000 {d : ℕ} (hd : 14000 ≤ d) : ConvexMix.Body.mixabilityThreshold d = d + 1
+'ConvexMix.Body.threshold14000' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.allDimensions14000 {d n : ℕ} (K : ConvexMix.Body d) (hn : max (d + 1) (14000 + 1) ≤ n) : K.Wang n
+'ConvexMix.Body.allDimensions14000' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.finiteReduction14000 :
+  (∀ d ≥ 2, d < 14000 → ∀ (Q : ConvexMix.Body d), Q.Wang (d + 1)) ↔
+    ∀ d ≥ 1, ∀ (Q : ConvexMix.Body d), ∀ n ≥ d + 1, Q.Wang n
+'ConvexMix.Body.finiteReduction14000' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.poincare25_variance {d : ℕ} (K : ConvexMix.Body d) (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d))
+  (hd : 1 ≤ d) (hi : ConvexMix.Geometry.Iso K.uniform (K.white L)) (f : EuclideanSpace ℝ (Fin d) → ℝ)
+  (hf : LocallyLipschitz f) :
+  ∫ (x : ↑K.K), (f (K.white L x) - ∫ (y : ↑K.K), f (K.white L y) ∂K.uniform) ^ 2 ∂K.uniform ≤
+    25 * ∫ (x : ↑K.K), ‖fderiv ℝ f (K.white L x)‖ ^ 2 ∂K.uniform
+'ConvexMix.Body.poincare25_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.tilted14000 {d n : ℕ} (K : ConvexMix.Body d) {Q : ℝ} (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d))
+  (hd : 14000 ≤ d) (hi : ConvexMix.Geometry.Iso K.uniform (K.white L)) (hn : d + 1 ≤ n) {σ : MeasureTheory.Measure ↑K.K}
+  [MeasureTheory.IsProbabilityMeasure σ] {π : MeasureTheory.Measure (↑K.K × ↑K.K)}
+  [MeasureTheory.IsProbabilityMeasure π] (hμ : π.fst = K.uniform) (hσ : π.snd = σ)
+  (hz : ∫ (z : ↑K.K × ↑K.K), K.white L z.2 - K.white L z.1 ∂π = 0)
+  (hc : ∫ (z : ↑K.K × ↑K.K), ‖K.white L z.2 - K.white L z.1‖ ^ 2 ∂π ≤ 25 * Q) (hQ : 0 ≤ Q) :
+  Nonempty (K.PredictiveRows L σ n ⌊0.24 * ↑n / 4⌋₊ 14000 (0.35 + 25 * Q * 0.24 / 4) 992.7 1.8654 ↑n)
+'ConvexMix.Body.tilted14000' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.untilted14000 {d n : ℕ} (K : ConvexMix.Body d) {m : ℕ} (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d))
+  (hd : 14000 ≤ d) (hi : ConvexMix.Geometry.Iso K.uniform (K.white L)) (hn : d + 1 ≤ n) (hm : 0.995 * ↑n ≤ ↑m) :
+  Nonempty (K.PredictiveRows L K.uniform m 0 14000 0.35 992.7 1.8654 ↑n)
+'ConvexMix.Body.untilted14000' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.partners_law14000 {d n : ℕ} (K : ConvexMix.Body d) {m : ℕ} (hd : 14000 ≤ d) (hn : d + 1 ≤ n)
+  (hm : 0.995 * ↑n ≤ ↑m) :
+  ∃ q,
+    MeasureTheory.IsProbabilityMeasure q ∧
+      ∀ (S : Set ↑K.K), MeasurableSet S → ∑ i, q.real (ConvexMix.ev i ⁻¹' S) ≤ ↑m * 1.08 * K.uniform.real S
+'ConvexMix.Body.partners_law14000' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.verified_gap25 {d : ℕ} (K : ConvexMix.Body d) (hd : 1 ≤ d) : K.WhiteGap 25
+'ConvexMix.Body.verified_gap25' depends on axioms: [propext, Classical.choice, Quot.sound]
+ConvexMix.Body.verified_volumeGap25 {d : ℕ} (hd : 1 ≤ d) : ConvexMix.Body.VolumeGap d 25
+'ConvexMix.Body.verified_volumeGap25' depends on axioms: [propext, Classical.choice, Quot.sound]
+KLS149963.universalPoincareUpper_lt_fifteen : KLS.universalPoincareConstant < 15
+'KLS149963.universalPoincareUpper_lt_fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]

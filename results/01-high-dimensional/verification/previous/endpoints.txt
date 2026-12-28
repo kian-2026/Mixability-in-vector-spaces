@@ -1,0 +1,118 @@
+def KLS.KLSConjecture : Prop :=
+∃ c,
+  0 < c ∧
+    ∀ (n : ℕ),
+      1 ≤ n → ∀ (μ : MeasureTheory.Measure (KLS.Space n)), KLS.IsKLSMeasure μ → ENNReal.ofReal c ≤ KLS.cheegerConstant μ
+structure KLS.IsKLSMeasure {n : ℕ} (μ : MeasureTheory.Measure (KLS.Space n)) : Prop
+number of parameters: 2
+fields:
+  KLS.IsKLSMeasure.isProb : MeasureTheory.IsProbabilityMeasure μ
+  KLS.IsKLSMeasure.absCont : KLS.AbsolutelyContinuousLebesgue μ
+  KLS.IsKLSMeasure.logConcave : KLS.HasLogConcaveDensity μ
+  KLS.IsKLSMeasure.isotropic : KLS.IsIsotropic μ
+constructor:
+  KLS.IsKLSMeasure.mk {n : ℕ} {μ : MeasureTheory.Measure (KLS.Space n)} (isProb : MeasureTheory.IsProbabilityMeasure μ)
+    (absCont : KLS.AbsolutelyContinuousLebesgue μ) (logConcave : KLS.HasLogConcaveDensity μ)
+    (isotropic : KLS.IsIsotropic μ) : KLS.IsKLSMeasure μ
+def KLS.boundaryMeasure : {n : ℕ} → MeasureTheory.Measure (KLS.Space n) → Set (KLS.Space n) → ENNReal :=
+fun {n} μ A => Filter.liminf (fun ε => (μ (KLS.enlargement A ε) - μ A) / ENNReal.ofReal ε) (nhdsWithin 0 (Set.Ioi 0))
+def KLS.cheegerConstant : {n : ℕ} → MeasureTheory.Measure (KLS.Space n) → ENNReal :=
+fun {n} μ => ⨅ A, KLS.boundaryMeasure μ ↑A / min (μ ↑A) (1 - μ ↑A)
+KLS.klsConjecture : KLS.KLSConjecture
+'KLS.klsConjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure ConvexMix.Body (d : ℕ) : Type
+number of parameters: 1
+fields:
+  ConvexMix.Body.K : Set (Fin d → ℝ)
+  ConvexMix.Body.compact : IsCompact self.K
+  ConvexMix.Body.convex : Convex ℝ self.K
+  ConvexMix.Body.pos : 0 < MeasureTheory.volume self.K
+constructor:
+  ConvexMix.Body.mk {d : ℕ} (K : Set (Fin d → ℝ)) (compact : IsCompact K) (convex : Convex ℝ K)
+    (pos : 0 < MeasureTheory.volume K) : ConvexMix.Body d
+def ConvexMix.Body.uniform : {d : ℕ} → (B : ConvexMix.Body d) → MeasureTheory.Measure ↑B.K :=
+fun {d} B => (MeasureTheory.volume B.K)⁻¹ • MeasureTheory.Measure.comap Subtype.val MeasureTheory.volume
+def ConvexMix.Body.centroid : {d : ℕ} → ConvexMix.Body d → Fin d → ℝ :=
+fun {d} B j => ∫ (x : ↑B.K), ↑x j ∂B.uniform
+def ConvexMix.Body.Balanced : {d : ℕ} → (B : ConvexMix.Body d) → ℕ → MeasureTheory.Measure ↑B.K → Prop :=
+fun {d} B n ν =>
+  ∃ Ω x L Y,
+    MeasureTheory.IsProbabilityMeasure L ∧
+      (∀ (i : Fin n), Measurable (Y i) ∧ MeasureTheory.Measure.map (Y i) L = ν) ∧
+        ∀ (ω : Ω), ∑ i, ↑(Y i ω) = ↑n • B.centroid
+def ConvexMix.Centered.{u_1} : {X : Type u_1} →
+  [inst : MeasurableSpace X] → {d : ℕ} → (Fin d → X → ℝ) → MeasureTheory.Measure X → Prop :=
+fun {X} [MeasurableSpace X] {d} c ν => ∀ (j : Fin d), ∫ (x : X), c j x ∂ν = 0
+def ConvexMix.Band.{u_1} : {X : Type u_1} →
+  [inst : MeasurableSpace X] → MeasureTheory.Measure X → ℝ → ℝ → MeasureTheory.Measure X → Prop :=
+fun {X} [MeasurableSpace X] μ a b ν =>
+  ∀ (s : Set X), MeasurableSet s → a * μ.real s ≤ ν.real s ∧ ν.real s ≤ b * μ.real s
+def ConvexMix.BoundaryEstimate : Prop :=
+∃ c,
+  0 < c ∧
+    ∀ (d : ℕ),
+      2 ≤ d →
+        ∀ (K : ConvexMix.Body d) (L : (Fin d → ℝ) ≃L[ℝ] EuclideanSpace ℝ (Fin d)),
+          ConvexMix.Geometry.Iso K.uniform (K.white L) →
+            ConvexMix.Shift.CompactGrowth K.uniform (K.white L) (c * √(Real.log ↑d))
+ConvexMix.boundary_verified : ConvexMix.BoundaryEstimate
+ConvexMix.gaussian_estimate : ConvexMix.GaussianEstimate
+ConvexMix.Body.lemmaA_verified {a b : ℝ} (ha : 0 < a) (hb : 1 ≤ b) :
+  ∃ A,
+    0 < A ∧
+      ∃ D,
+        ∀ d ≥ D,
+          ∀ (K : ConvexMix.Body d) (k : ℕ),
+            d ≤ k →
+              k ≤ 2 * d + 1 →
+                ∀ (ν : MeasureTheory.Measure ↑K.K),
+                  MeasureTheory.IsProbabilityMeasure ν →
+                    ConvexMix.Centered K.coords ν →
+                      ConvexMix.Band K.uniform a b ν →
+                        ∃ P,
+                          MeasureTheory.IsProbabilityMeasure P ∧
+                            P.real (ConvexMix.success K.coords k)ᶜ ≤ A / ↑d ^ 6 ∧
+                              ∀ (i : Fin k),
+                                ConvexMix.Close K.uniform (A * ↑d ^ (-(1 / 8)))
+                                  (MeasureTheory.Measure.map (fun z => z i) P) ν
+ConvexMix.Body.theorem1_verified {a b : ℝ} (ha : 0 < a) (ha' : a ≤ 1) (hb : 1 ≤ b) :
+  ∃ D,
+    ∀ d ≥ D,
+      ∀ (K : ConvexMix.Body d) (ν : MeasureTheory.Measure ↑K.K),
+        MeasureTheory.IsProbabilityMeasure ν →
+          ConvexMix.Centered K.coords ν → ConvexMix.Band K.uniform a b ν → ∀ n ≥ d + 1, K.Balanced n ν
+ConvexMix.Body.theorem1_sharp_verified :
+  ∃ D, ∀ d ≥ D, ∀ (n : ℕ), 0 < n → ((∀ (K : ConvexMix.Body d), K.Balanced n K.uniform) ↔ d + 1 ≤ n)
+ConvexMix.Body.corollary1_verified {a b c : ℝ} (hc : 0 < c) (hca : c < a) (ha : a ≤ 1) (hb : 1 ≤ b) :
+  ∃ D,
+    ∀ d ≥ D,
+      ∀ (K : ConvexMix.Body d) (ν : MeasureTheory.Measure ↑K.K),
+        MeasureTheory.IsProbabilityMeasure ν →
+          ConvexMix.Centered K.coords ν →
+            ConvexMix.Band K.uniform a b ν →
+              ∀ n ≥ d + 1,
+                ∀ (f : ↑K.K → ℝ),
+                  MeasureTheory.Integrable f K.uniform →
+                    ConvexMix.Price.Feasible K.uniform K.coords n f →
+                      c * ConvexMix.Price.distance K.uniform K.coords f ≤ ∫ (x : ↑K.K), f x ∂ν ∧
+                        (∫ (x : ↑K.K), f x ∂ν = 0 ↔ ∃ v, f =ᵐ[K.uniform] ConvexMix.Price.linear K.coords v)
+ConvexMix.Body.wang_high_dimensional :
+  ∃ D,
+    ∀ d ≥ D,
+      ∀ (K : ConvexMix.Body d),
+        ∀ n ≥ d + 1,
+          ∃ Ω x P X,
+            MeasureTheory.IsProbabilityMeasure P ∧
+              (∀ (i : Fin n),
+                  Measurable (X i) ∧
+                    (∀ (ω : Ω), X i ω ∈ K.K) ∧
+                      MeasureTheory.Measure.map (X i) P =
+                        (MeasureTheory.volume K.K)⁻¹ • MeasureTheory.volume.restrict K.K) ∧
+                ∀ (ω : Ω), ∑ i, X i ω = ↑n • K.centroid
+'ConvexMix.boundary_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvexMix.gaussian_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvexMix.Body.lemmaA_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvexMix.Body.theorem1_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvexMix.Body.theorem1_sharp_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvexMix.Body.corollary1_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConvexMix.Body.wang_high_dimensional' depends on axioms: [propext, Classical.choice, Quot.sound]

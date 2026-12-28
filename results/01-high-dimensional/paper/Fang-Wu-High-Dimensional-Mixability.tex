@@ -1,0 +1,998 @@
+\documentclass[12pt]{article}
+\usepackage{color,graphicx,amsmath,amssymb,amsfonts,mathtools}
+\usepackage{booktabs,setspace,xurl}
+\usepackage[numbers,square]{natbib}
+\usepackage{tabularx,microtype}
+\usepackage[pdfusetitle]{hyperref}
+\definecolor{internal}{rgb}{0.09,0.21,0.42}
+\definecolor{literature}{rgb}{0.05,0.33,0.34}
+\hypersetup{colorlinks=true,linkcolor=internal,citecolor=literature,urlcolor=internal,breaklinks=true,bookmarksnumbered=true}
+\allowdisplaybreaks[4]
+\topmargin -1.8cm \textwidth 16cm \textheight 23cm
+\oddsidemargin 0pt
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newenvironment{proof}[1][Proof]{\noindent\textbf{#1.} }{\hfill\rule{0.5em}{0.5em}}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\raggedbottom
+\usepackage{needspace}
+\linespread{1.16}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\B}{\mathbb B}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cP}{\mathcal P}
+\setlength{\emergencystretch}{1.5em}
+
+\setlength{\parindent}{1.5em}
+\clubpenalty=5000
+\widowpenalty=10000
+\makeatletter
+\newcommand{\proofappendix}{%
+  \par\Needspace{12\baselineskip}\appendix
+  \def\appname@section{Appendix~}%
+  \def\@seccntformat##1{\csname appname@##1\endcsname\csname the##1\endcsname\quad}%
+}
+\makeatother
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    \setlength{\parskip}{0pt}%
+    \vspace*{14pt}
+    {\Large \@title\par}
+    \vspace{13pt}
+    {\large \@author\par}
+    \ifx\@date\@empty\else
+      \vspace{7pt}{\@date\par}
+    \fi
+  \end{center}}
+\makeatother
+\begin{document}
+\title{Complete Mixability of High-Dimensional Convex Bodies}
+\author{Qiyu Fang\qquad Mingxuan Wu}
+\hypersetup{pdfauthor={Qiyu Fang and Mingxuan Wu}}
+\date{}
+\maketitle
+\begin{abstract}
+\noindent
+Let $K\subset\R^d$ be a convex body with centroid $g$. We prove that for all sufficiently large $d$ and every integer $n\ge d+1$, there are random vectors $X_1,\ldots,X_n$, each uniform on $K$, with $\sum_{i=1}^n X_i=ng$ almost surely. The bound on $d$ is independent of $K$, and a simplex shows that the count $d+1$ is optimal. This answers Wang's fifth open problem in all sufficiently large dimensions. More generally, we may prescribe any common law with barycentre $g$ and measurable density between two fixed positive multiples of uniform volume. The proof couples block sums through Gaussian vectors and controls the marginal cost of completing a prescribed point by an inverse moment of halfspace depth. For uniform volume, a separate argument gives the sufficient bounds $d\ge9{,}000$ and $d\ge14{,}000$ under two sets of analytic hypotheses.
+
+\noindent\textbf{Keywords}\quad complete mixability, convex bodies, halfspace depth, optimal transport
+
+\noindent\textbf{JEL classification}\quad C02, C61
+\end{abstract}
+
+\section{Introduction}\label{sec:main}
+
+A probability law $\nu$ on $\R^d$ with mean $g$ is \emph{$n$-completely mixable} ($n$-CM) if there are random vectors on a common probability space satisfying
+\begin{equation}\label{eq:mix}
+   X_i\sim\nu\quad(1\le i\le n),\qquad
+   \sum_{i=1}^nX_i=ng\quad\text{almost surely}.
+\end{equation}
+We call such a coupling an $n$-mix. The dependence is unrestricted.
+
+In 2015, \citet[Section~2.5]{Wang} posed the following question.
+
+\begin{quote}
+\textbf{Open Problem 5.} \emph{Is a uniform distribution on a convex set $C\subset\R^d$ necessarily $n$-CM for all $n\ge d+1$?}
+\end{quote}
+
+Wang's question concerns only the uniform distribution. Write $\mu=\mu_K$ for normalised volume on a convex body $K$ and $g=g_K=\int x\dd\mu(x)$ for its centroid.
+
+We take $K\subset\R^d$ compact with nonempty interior. Its boundary is null, and lower-dimensional sets can be treated in their affine hull. Let $N(d)$ be the least positive integer $m$ such that $\mu_K$ is $n$-CM for every such $K$ and every $n\ge m$. We prove
+\[
+                 N(d)=d+1\qquad\text{for all sufficiently large }d.
+\]
+A simplex gives the lower bound. No symmetry or smoothness is required for the upper bound. Theorem~\ref{thm:main} extends the conclusion to nonuniform laws with barycentre $g$ and density relative to $\mu$ between fixed positive constants.
+
+Under \eqref{eq:stein} and \eqref{eq:poincare} for isotropic volume laws, Theorem~\ref{thm:explicit} gives two sufficient dimensions for uniform volume, $d\ge9{,}000$ for a Poincar\'e bound $P=14$ and $d\ge14{,}000$ for $P=25$. Neither dimension bound is claimed to be optimal.
+
+\subsection{Related work}
+
+In risk aggregation, Jensen's inequality gives $\E\Phi(\sum_i X_i)\ge\Phi(ng)$ for every convex function for which the expectations exist. An $n$-mix attains all these bounds simultaneously. For bounded vector losses, equality for $\Phi(z)=|z|^2$ alone forces \eqref{eq:mix}.
+
+\citet{WW11} related complete mixability to convex minimisation for monotone densities. \citet{WW16} studied joint mixability for different marginals. On an interval, uniform laws admit every $n\ge2$ \citep{GR} and concave densities admit every $n\ge3$ \citep[Theorem~4.2]{PWW}. Early multivariate constructions include certain products and spherical laws \citep[Section~3]{RU} and cyclic couplings on cubes \citep{DMGN}.
+
+Projection preserves complete mixability \citep[Proposition~6]{Wang}. In the plane, each projection of uniform area onto a line has a concave density proportional to chord length. In every dimension, \citet[Corollary~68]{Kulhia} proves that each line projection of $\mu_K$ is $n$-CM for $n\ge d+1$. The coupling may depend on the line. For every $n\ge3$, \citet[Theorems~1.1 and 1.2]{Projection} disproves the converse for general laws (Open Problem~6), even for a smooth density positive inside a disc and zero outside.
+
+\paragraph{Large numbers of summands.} For compactly supported laws, \citet[Theorem~2.17]{Grunspan} gives an explicit threshold under a density lower bound on a cube. His Section~1.5 reports a related manuscript on convex bodies. \citet[Theorem~1.2]{Shmalo} proves eventual mixability if some convolution power has a nonzero absolutely continuous part. For uniform volume, \citet[Corollaries~105 and 131]{Kulhia} proves $N(d)<\infty$ and gives explicit bounds including $N(2)\le579$ and $N(3)\le27{,}548$. His Corollary~114 treats comparable densities with Lipschitz logarithm at large counts.
+
+\citet[Theorem~1.1]{Shmalo} proves $N(d)\le Cd$ for an absolute $C$. In isotropic coordinates his Theorem~2.1 requires $n\ge\max\{2^{30}P(d+H),24\sqrt P\,R\}$, where $P,H,R$ denote a Poincar\'e bound, Gaussian relative entropy and support radius. Remark~3.2 gives a linear bound for comparable densities about their own means. He asks whether $d+1$ suffices for uniform volume \citep[p.~7, question~1]{Shmalo}. Theorem~\ref{thm:main} attains it in high dimensions for uniform volume and for the prescribed laws above.
+
+\paragraph{Special bodies.} \citet[Theorems~4.5 and 7.1]{Grunspan} treats convex quadrilaterals for $n\ge3$. \citet[Theorem~79]{Kulhia} treats a class closed under joins. For centrally symmetric bodies, \citet[Theorem~1.1]{BouldenPlane} constructs planar triples and \citet[Theorem~A and Corollary~1.1]{BouldenDim} obtains every $n\ge4$ and hence Wang's range in $d\ge3$, assuming the section representation of \citet[Theorem~3.3]{Lin} for $d\ge5$.
+
+\subsection{Idea of the proof}\label{sec:strategy}
+
+\paragraph{Coupling the sums.} \citet[Section~2]{Shmalo} pairs two blocks of independent samples using the overlap of one sum law with the reflection of the other. To reach the critical count, we couple the sums through opposite Gaussian vectors. This controls the mean square of the residual even when the reflected laws have little overlap. We use some of the remaining positions to reduce the residual and the last few to cancel it exactly.
+
+\paragraph{Restoring the marginal.} Discarding a rare failure event may remove every visit to a small part of $K$. We retain each lost point $x$ and seek $n-1$ partners in a cut with centroid $-x/(n-1)$ in centred coordinates. At $n=d+1$ this point approaches a facet of a simplex as $x$ approaches the opposite vertex. The strict asymmetry condition used for completions in \citet[Lemma~89 and Theorem~91]{Kulhia} fails here. Lemma~\ref{lem:depth} controls the inverse second moment of the relative volume. Lemma~\ref{lem:repair} uses this to control the total density contributed by the partners.
+
+The repaired sum vanishes almost surely. The common density is within $O_{a,b}(d^{-1/8})$ of the target in $L^\infty(\mu)$. Applying this estimate on a wider band of densities lets us eliminate the error by a geometric mixture at fixed $d$ and $n$. Section~\ref{sec:mainproof} gives the deduction and Section~\ref{sec:construction} the construction.
+
+\paragraph{Explicit dimensions.} Section~\ref{sec:uniform} adapts the separation argument of \citet[Sections~2.3--2.4]{Shmalo}. A density perturbation in four coupled rows makes the expected average of the separator negative. Controlling its negative part on the failure event preserves the sign on success. Appendix~\ref{sec:cert} verifies the constants.
+
+\section{Complete mixability with a prescribed marginal}\label{sec:mainproof}
+\subsection{From approximate to exact marginals}\label{sec:exact}
+
+An invertible affine map preserves \eqref{eq:mix}, the density bounds relative to volume and the barycentre condition. In proofs we may therefore take $g=0$ and $\Cov(\mu)=I$. Volume measures on full-dimensional subsets are always normalised on the indicated set. The notation $|\cdot|$ denotes Euclidean norm or Lebesgue measure, as appropriate. For a finite positive measure $L$ on $K^k$ let
+\[
+ M_k(L)=\frac1k\sum_{i=1}^k(\operatorname{pr}_i)_\# L,\qquad
+ \Omega_k=\{(x_i)\in K^k:\textstyle\sum_i x_i=0\}.
+\]
+Symmetrising $L$ gives each coordinate the marginal $M_k(L)$, of the same mass as $L$. Thus a centred law $\nu$ is $k$-CM precisely when $\nu=M_k(L)$ for some probability $L$ on $\Omega_k$. All disintegrations are on standard Borel spaces. For a signed measure $\zeta\ll\mu$, write $\|\zeta\|_{\infty,\mu}=\|d\zeta/d\mu\|_{L^\infty(\mu)}$.
+
+It suffices to treat $d+1\le n\le2d+1$. For $n=q(d+1)+r$ with $q\ge1$ and $0\le r\le d$, concatenate $q-1$ mixes of length $d+1$ and one of length $d+1+r$.
+
+\Needspace{9\baselineskip}
+\begin{theorem}[Complete mixability with a prescribed common law]\label{thm:main}
+Fix $0<a\le1\le b<\infty$. There exists an integer $d_0(a,b)$ such that, for every $d\ge d_0(a,b)$, every convex body $K\subset\R^d$ and every probability law $\nu$ satisfying
+\[
+        a\mu\le\nu\le b\mu,\qquad \int x\dd\nu(x)=g,
+\]
+the law $\nu$ is $n$-completely mixable for every integer $n\ge d+1$.
+
+In particular, $a=b=1$ forces $\nu=\mu_K$. Thus, for $d\ge d_0(1,1)$, uniform volume on every convex body in $\R^d$ is $n$-completely mixable for every $n\ge d+1$.
+\end{theorem}
+\nopagebreak[4]
+\noindent This special case settles Open Problem~5 of \citet{Wang} in all sufficiently large dimensions.
+
+\nopagebreak[4]
+\begin{proof}
+Work in the normalised coordinates above and fix $d+1\le n\le2d+1$. The key estimate is Proposition~\ref{prop:approximation} in Section~\ref{sec:repair}. For every centred target with density in $[a,b]$, it gives a law on $\Omega_n$ whose common marginal approximates that target to within $C'_{a,b}d^{-1/8}$ in $\|\cdot\|_{\infty,\mu}$. We correct the error by changing the target at each step.
+
+Apply this estimate on the wider density interval $[a/2,2b]$. Fix $d$ so large that the uniform error $\eps=C'_{a/2,2b}d^{-1/8}\le a/4$. Begin with $r_0=\nu$. If $r_j$ is a centred probability within $\eps$ of $\nu$ in this density norm, the target $t_j=2r_j-\nu$ is centred with mass one and density in $[a-2\eps,b+2\eps]\subset[a/2,2b]$. Take a law $L_j$ on $\Omega_n$ whose common marginal $\lambda_j$ is within $\eps$ of $t_j$. Set
+\[
+ r_{j+1}=2r_j-\lambda_j=\nu+(t_j-\lambda_j).
+\]
+It remains a centred probability within $\eps$ of $\nu$, with density at least $a-\eps>0$. Iteration yields
+\[
+ \nu=\sum_{j=0}^{m-1}2^{-j-1}\lambda_j+2^{-m}r_m .
+\]
+The remainder has mass $2^{-m}$, so $\sum_{j\ge0}2^{-j-1}L_j$ realises the desired marginal exactly on the fixed space $\Omega_n$. Concatenating the configurations and undoing the affine map proves the theorem.
+\end{proof}
+
+\subsection{The simplex and the barycentre condition}\label{sec:simplex}
+
+The uniform case of Theorem~\ref{thm:main} gives $N(d)\le d+1$ for $d\ge d_0(1,1)$. The reverse inequality holds in every dimension.
+
+On a simplex each barycentric coordinate $\ell$ is nonnegative, has mean $1/(d+1)$ and has essential supremum one. Hence \eqref{eq:mix} implies
+\[
+       \ell(X_1)\le\sum_{i=1}^n\ell(X_i)=\frac{n}{d+1}
+       \quad\text{almost surely},
+\]
+so that $n\ge d+1$ \citep[Proposition~2.19]{Grunspan}. Cyclic permutation of the barycentric coordinates attains equality \citep[Section~1]{Shmalo}. In fact, \citet[Corollary~44]{Kulhia} proves the full range $n\ge d+1$ on every simplex.
+
+The simplex also explains the barycentre hypothesis in Theorem~\ref{thm:main}. If a probability distribution has full support on a simplex with barycentric coordinates $\ell_0,\ldots,\ell_d$, and $m$ is its mean, then the scalar mean condition \citep[Proposition~2.1(7)]{WW11} applied to each coordinate gives
+\[
+                   n\min_{0\le j\le d}\ell_j(m)\ge1 .
+\]
+At $n=d+1$ this forces $m=g_K$. For instance, the density $1+\varepsilon(\ell_0-1/(d+1))$ relative to $\mu_K$, with $0<\varepsilon<1$, increases the mean of $\ell_0$ by $\varepsilon\Var_{\mu_K}(\ell_0)$. Thus even densities arbitrarily close to one in $L^\infty(\mu_K)$ may fail to admit a $(d+1)$-mix if the barycentre is allowed to vary.
+
+\subsection{Projection to lower dimensions}\label{sec:projection}
+
+As observed by \citet[Section~2.5]{Wang}, the conjecture in all dimensions is equivalent to the assertion at $n=d+1$ in all dimensions. For $n>d+1$ one applies the latter in dimension $n-1$ to $K\times[0,1]^{n-1-d}$ and projects onto the first $d$ coordinates. With $D=d_0(1,1)$ the same argument gives
+\[
+             d+1\le N(d)\le\max\{d+1,D+1\}\quad(d\ge1).
+\]
+For $d=1$ and $n=2$, reflection about the midpoint gives a mix. Hence it remains to treat $n=d+1$ for every convex body in each dimension $2\le d<D$. For the prescribed laws in Theorem~\ref{thm:main}, taking the product with uniform volume on the cube likewise gives an $n$-mix whenever $n\ge\max\{d+1,d_0(a,b)+1\}$.
+
+\subsection{A strict dual inequality}\label{sec:other}
+
+For qualitative duality see \citet[Theorem~1]{Wang} and \citet[Remark~94]{Kulhia}. \citet[Sections~2.3--2.4]{Shmalo} uses distance to affine functions in a separation argument. The proof below, with his Remark~3.2 in place of Theorem~\ref{thm:main}, already gives the following bound for $n\ge C(a,b,c)d$. Theorem~\ref{thm:main} brings it down to $n=d+1$ in high dimensions.
+
+\Needspace{9\baselineskip}
+\begin{corollary}[A strict dual inequality]\label{cor:price}
+In centred coordinates take $0<c<a\le1\le b$. Suppose that $f\in L^1(\mu)$ has a representative satisfying $\sum_i f(x_i)\ge0$ on $\Omega_n\cap G^n$ for a set $G$ of full $\mu$-measure. For all sufficiently large $d$ depending on $a,b,c$, for all $n\ge d+1$ and all $\nu$ in Theorem~\ref{thm:main},
+\[
+ \int f\dd\nu\ge c\,D(f),\qquad
+ D(f)=\inf_{v\in\R^d}\int|f(x)-v\cdot x|\dd\mu(x).
+\]
+In particular a feasible function of zero $\nu$-mean is linear almost everywhere.
+\end{corollary}
+\nopagebreak[4]
+\begin{proof}
+The linear functions form a closed, finite-dimensional subspace of $L^1(\mu)$. By Hahn--Banach distance duality there is $|h|\le1$ with $\int xh\dd\mu=0$ and $\int fh\dd\mu=D(f)$. Apply Theorem~\ref{thm:main} to $(\nu-ch\mu)/(1-c\int h\dd\mu)$. Its density lies between $(a-c)/(1+c)$ and $(b+c)/(1-c)$ and it is centred. The resulting configuration lies in $G^n$ almost surely. Integrating feasibility gives the assertion. The constant $1$ is the limiting optimum for volume, as $D(1)=1$ by centring.
+\end{proof}
+
+\section{Construction of an approximate marginal}\label{sec:construction}
+
+Throughout this section $\mu$ is isotropic and $\nu$ is centred with $a\mu\le\nu\le b\mu$. Our aim is an exact zero sum with a small error in the marginal density. We first estimate the cost of completing a prescribed point to a zero-sum configuration. We then construct random configurations for which the sum vanishes with high probability, and replace the exceptional configurations using the geometric estimate.
+
+\subsection{Halfspace depth and cuts with prescribed centroid}\label{sec:geometry}
+
+For $X\sim\mu$ and a unit vector $u$, the survival functions of $Z=u\cdot X$ and $-Z$ are log-concave by Brunn--Minkowski applied to parallel caps. The bounds $\Pr(Z\ge-2)\ge3/4$ and $\Pr(Z\ge2)\le1/4$ therefore imply
+\begin{equation}\label{eq:projection}
+ \Pr(|Z|>s)\le C e^{-cs},\quad \E|Z|^q\le C_q,\quad
+ \Pr(Z\ge r_0)\ge r_0^2
+\end{equation}
+for absolute $c,C,r_0>0$ and each fixed $q>0$. For the last assertion interpolate the first and fourth moments to obtain $\E|Z|\ge c_0>0$, take $r_0=c_0/4$, and apply Cauchy--Schwarz to $\E Z_+=\E|Z|/2$ above $r_0$.
+
+In fact $\B_2^d\subset K$. A nonnegative random variable $Y$ with log-concave survival function $H$ and $H(0)=1$ satisfies $H(s+t)\le H(s)H(t)$. Integrating in both variables gives $\E Y^2\le2(\E Y)^2$. Apply this to $Y=\max_{x\in K}u\cdot x-Z$, of variance one. Every support value of $K$ is at least one.
+
+Define the halfspace depth
+\[
+ \tau(y)=\min_{|u|=1}\mu\{z:u\cdot(z-y)\ge0\}.
+\]
+The cap probability is continuous in $(u,y)$ by the nullity of hyperplanes. Thus the minimum exists and $\tau$ is continuous. Along any segment its value is at least the smaller endpoint depth.
+
+The next lemma uses the halfspace representation of barycentres \citep[Theorem~2 and Remark~4]{KT}. For zonoid trimming and cap centroids see \citet{KM} and \citet[Proposition~2.1]{HSW}. We give a short proof of both mass bounds using the objective in \citet[Lemma~4.2]{Zheng}.
+
+\Needspace{9\baselineskip}
+\begin{lemma}[A cut with prescribed centroid]\label{lem:cut}
+For $y\in K^\circ$ there is a convex body $Q\subset K$ with centroid $y$ and $\mu(Q)\ge\tau(y)$. If a probability law dominated by $D\mu$ has mean $y$, then $y\in K^\circ$ and this same construction yields $\mu(Q)\ge1/D$.
+\end{lemma}
+\nopagebreak[4]
+\begin{proof}
+Minimise $\Phi(v)=\int(1-v\cdot(z-y))_+\dd\mu(z)$. A ball about $y$ inside $K$ gives $\Phi(v)\ge c(K,y)|v|$ by integrating over a cap opposite to $v$. At a minimum the gradient vanishes, since the kink lies in a null hyperplane for $v\ne0$ and the integrand is locally affine at $v=0$. Hence $Q=K\cap\{z:v\cdot(z-y)\le1\}$ has centroid $y$ and $\Phi(v)=\mu(Q)$. It contains a halfspace cut through $y$. A law $\eta\le D\mu$ cannot have mean on a supporting hyperplane, and $D\Phi(v)\ge\int(1-v\cdot(z-y))\dd\eta(z)=1$.
+\end{proof}
+
+\citet[Theorem~1.4]{GT} prove that $\E\tau(X)^{-p}<\infty$ for log-concave laws and $0<p\le c/d$. We need a uniform bound at exponent two, evaluated at the contracted reflection $-X/t$. The inclusions $-K/d\subset K\subset\sqrt{d(d+2)}\,\B_2^d$ follow from \citet[Theorem~4.1]{KLS}. We recover them along with the moment identities below.
+
+\Needspace{9\baselineskip}
+\begin{lemma}[Depth at the reflected point]\label{lem:depth}
+For $x\in K^\circ$ and $t\ge d$ we have $-x/t\in K^\circ$. For $d\ge9000$ and $0<s\le d^{-14}$,
+\begin{equation}\label{eq:rare}
+ \mu\{x:\tau(-x/d)\le s\}\le (60d^{5/2}s^{1/4})^d .
+\end{equation}
+In particular, as $d$ tends to infinity,
+\begin{equation}\label{eq:depth}
+ \sup_{t\ge d}\int \tau(-x/t)^{-2}\dd\mu(x)=O(1)
+\end{equation}
+uniformly over all bodies.
+\end{lemma}
+\nopagebreak[4]
+\begin{proof}
+Fix an interior $x$ and let $Y$ be the boundary endpoint of the ray from $x$ through $X$. Polar integration about $x$ gives $X=(1-T)x+TY$, where $T$ is independent of $Y$ and $\Pr(T\le v)=v^d$ on $[0,1]$. All open patches of the boundary have positive $Y$-probability by the radial parametrization. Thus $\E Y=-x/d$ is interior. Put
+\[
+ R=\sqrt{d(d+2)},\qquad \beta=R^2/d^2,\qquad W=Y+x/d,\qquad D=1-(d+1)T/d .
+\]
+Using $\E T^j=d/(d+j)$ and $\E W=0$ yields
+\begin{equation}\label{eq:radial}
+ X=Dx+TW,\quad \E D=0,\quad \E D^2=R^{-2},\quad
+ \E WW^\top=\beta I-xx^\top/d^2 .
+\end{equation}
+Positivity of this covariance gives $|x|\le R$ throughout $K$ by closure. For any unit $v$, write $Z=v\cdot W$. If $Z>0$ and $1-T\le Z/(2R)$ then $v\cdot(X+x/d)\ge0$, since $|X-Y|\le2R(1-T)$. Independence and $1-(1-u)^d\ge u$ on $[0,1]$ give
+\[
+ \Pr\{v\cdot(X+x/d)\ge0\}
+ \ge \frac{\E Z_+}{2R}\ge\frac{\E Z^2}{8R^2},
+\]
+where $|Z|\le2R$ and $\E Z=0$.
+
+Suppose $\tau(-x/d)\le s\le d^{-14}$. For the minimizing direction the preceding inequality bounds the smallest eigenvalue in \eqref{eq:radial}. With $r=|x|$ and $\rho=r/R$,
+\[
+ \sigma^2=\beta-r^2/d^2\le8R^2s,\qquad
+ \sigma\le3d\sqrt{s},\qquad 1-\rho\le9d^2s .
+\]
+In particular $r>0$. Set $e=x/r$, $z=e\cdot v$, and write $T_3(p,q,w)=\E[(p\cdot X)(q\cdot X)(w\cdot X)]$. The two scalar coefficients needed below are
+\[
+ A=R^3\E D^3=\frac{2(d-1)R}{d(d+3)},\qquad
+ B=R\beta\E(DT^2)=-\frac{2R\beta}{(d+2)(d+3)} .
+\]
+Here $1\le A\le2$ and $-1\le B<0$. Replacing a factor $e\cdot X$ by $rD$ costs at most $R^2\sigma$ in each third moment, by $\E|e\cdot W|\le\sigma$. Expand the remaining factors using independence in \eqref{eq:radial} to get
+\[
+ \begin{aligned}
+ |T_3(e,v,v)-\rho^3 A z^2-\rho B(1-\rho^2z^2)|&\le R^2\sigma,\\
+ |T_3(e,e,v)-\rho^3 A z|&\le2R^2\sigma .
+ \end{aligned}
+\]
+Replacing $\rho$ by one costs at most $10(1-\rho)$ in either expression. The total error in each is at most $16d^3\sqrt{s}$.
+
+Now let $v=x'/|x'|$ come from a second point with depth at most $s$ after reflection. Use the first formula at $x$ and the second at $x'$. Symmetry $T_3(e,v,v)=T_3(v,v,e)$ gives
+\[
+ |(z-1)((A-B)z-B)|\le32d^3\sqrt{s}.
+\]
+For $z\ge1/2$ the second factor is at least $1/2$. Consequently $|e-v|\le12d^{3/2}s^{1/4}$ and
+\[
+ |x-x'|\le R|e-v|+9Rd^2s\le20d^{5/2}s^{1/4}.
+\]
+A maximal $1$-separated set of such directions has at most $3^d$ elements by packing balls of radius $1/2$ inside a ball of radius $3/2$. Every remaining direction has inner product at least $1/2$ with a selected one. Cover the corresponding points by the preceding balls about selected anchors and use $|K|\ge|\B_2^d|$. This proves \eqref{eq:rare} since the boundary is null.
+
+For \eqref{eq:depth}, if $|x|\le r_0d$ use \eqref{eq:projection} to get depth at least $r_0^2$. The complement has mass at most $Cd e^{-c\sqrt d}$ by applying \eqref{eq:projection} to the coordinates. On it, depths at $-x/d$ above $d^{-14}$ cost at most $d^{28}$ per point. For the remaining part put $s_j=d^{-14}2^{-j}$. On $s_j/2<\tau(-x/d)\le s_j$ use \eqref{eq:rare} and sum to bound the integral by
+\[
+ 4d^{28}(60/d)^d\sum_{j\ge0}2^{j(2-d/4)}=o(1).
+\]
+The bound for $t\ge d$ follows from the segment property and $\tau(0)\ge r_0^2$.
+\end{proof}
+
+\subsection{Coupled blocks for a prescribed density}\label{sec:blocks}
+
+Throughout this subsection and the next, constants may depend on $a,b$ and on a fixed moment order. Write $L=\log(2d)$. The isoperimetric estimate of \citet[Theorem~1.2 and equation (1.4)]{Klartag} on isotropic log-concave laws gives
+\begin{equation}\label{eq:cheeger}
+ \inf_t\int |f-t|\dd\mu\le\psi\int|\nabla f|\dd\mu,\qquad
+ \psi\le C\sqrt L,\qquad C_P(\mu)\le4\psi^2 .
+\end{equation}
+Here $C_P(\mu)$ is the least $C$ for which $\Var_\mu f\le C\int|\nabla f|^2\dd\mu$ for locally Lipschitz $f$. The first form follows by integration over level sets using a median and the coarea formula. Smooth convolution extends it to Lipschitz functions on $\R^d$ by bounded convergence.
+
+We use the bounded-distance coupling criterion of \citet{Strassen} and the directional density perturbation of \citet[Section~2]{Shmalo}. We give the finite partition argument and arrange joint measurability in the prescribed displacement.
+
+\Needspace{9\baselineskip}
+\begin{lemma}[A uniformly small displacement]\label{lem:shift}
+If $0<R_1\le c(a,b)$, for each $|w|\le R_1$ there is a kernel sending $X\sim\nu$ to $X'\in K$ such that
+\[
+ \E(X'-X)=w,\quad |X'-X|\le C\sqrt L R_1\ \text{a.s.},\quad
+ \|\Law(X')-\nu\|_{\infty,\mu}\le C R_1 .
+\]
+The kernel can be chosen jointly Borel in $(w,X)$.
+\end{lemma}
+\nopagebreak[4]
+\begin{proof}
+Let $\eta$ be another probability with $\|\eta-\nu\|_{\infty,\mu}\le\delta\le a/2$, where $\delta>0$. For a Borel set $E\subset K$, take $r=2\psi\delta/a$, its closed $r$-neighbourhood $E_r$ in $K$, $B=E_r\setminus E$, and $F=K\setminus E_r$. Apply \eqref{eq:cheeger} to $(1-\dist(\cdot,E)/r)_+$, treating the empty set separately. The gradient vanishes almost everywhere on the two constant level sets. Hence
+\[
+ \mu(B)\ge (r/\psi)\min\{\mu(E),\mu(F)\}.
+\]
+The difference $\nu(E)-\eta(E_r)$ is at most $\delta\mu(E)-(a/2)\mu(B)$ and, by complements, at most $\delta\mu(F)-a\mu(B)$. Thus $\nu(E)\le\eta(E_r)$. Partition $K$ into finitely many Borel pieces of diameter at most $\epsilon$, joining pieces on opposite sides when their distance is at most $r$. The preceding inequality on unions of pieces gives the weighted Hall condition. A finite maximum flow, expanded using the conditional laws within pieces, couples $\nu$ and $\eta$ within $r+2\epsilon$. A weak limit as $\epsilon\downarrow0$ gives distance at most $r$.
+
+For each unit direction $u$ let $h_u=(\sgn(u\cdot x)-\E_\mu\sgn(u\cdot X))/2$. It is centred, bounded by one, and $u\cdot\int xh_u\dd\mu=\E_\mu|u\cdot X|/2\ge c_0/2$ by \eqref{eq:projection} and its proof. Set $\delta=4R_1/c_0\le a/2$. Coupling to $\eta_u=\nu+\delta h_u\mu$ gives a mean displacement whose projection on $u$ is at least $2R_1$. Its projection exceeds $R_1$ on a neighbourhood of $u$. By compactness finitely many of these displacement vectors have convex hull containing $R_1\B_2^d$. Mix the associated couplings to realise $w$. One can use the first affinely independent subfamily whose convex hull contains $w$, with its barycentric weights. This is Borel, and disintegrating each fixed coupling in its first coordinate gives the required kernel.
+\end{proof}
+
+\Needspace{9\baselineskip}
+\begin{proposition}[Candidate configurations]\label{prop:candidate}
+For all sufficiently large $d$ and all $d\le k\le2d+1$, there is a probability $P_0$ on $K^k$ with
+\begin{equation}\label{eq:candidate}
+ P_0(\Omega_k^c)\le Cd^{-6},\qquad
+ \|M_k(P_0)-\nu\|_{\infty,\mu}\le Cd^{-1/8}.
+\end{equation}
+The density bound is for the full law, including failures.
+\end{proposition}
+\nopagebreak[4]
+\begin{proof}
+\emph{Pairing.} Let $\Sigma=\Cov(\nu)$, so $aI\preceq\Sigma\preceq bI$. Comparing variances and energies shows $C_P(\nu)\le(b/a)C_P(\mu)$. The law of $\Sigma^{-1/2}X$ for $X\sim\nu$ is isotropic and has Poincar\'e constant at most $CL$. For a sum $S_h$ of $h$ independent $\nu$ points,
+\[
+ W_2^2(\Law(S_h),N(0,h\Sigma))\le C d L .
+\]
+Indeed, \citet[Theorem~4.1]{CFP} bound the squared Wasserstein distance of the normalised isotropic sum to the standard Gaussian by $d(C_P-1)/h$. Our law has a density and finite second moment. Scaling back costs a factor at most $hb$. Here $W_2^2$ is the minimum mean squared distance over couplings.
+
+Take $G\sim N(0,h\Sigma)$ and realise two block sums $S,T$ through the preceding couplings to $G,-G$, conditionally independently given $G$. Given each sum, disintegrate the original product law to obtain its block. Each block has joint law $\nu^{\otimes h}$. Their combined sum $V=S+T$ is centred and $\E|V|^2\le CdL$.
+
+\emph{Amplification by independent pairs.} For independent centred Euclidean vectors $V_i$ and even $q\ge4$,
+\begin{equation}\label{eq:moment}
+ \E|\textstyle\sum_iV_i|^q\le C_q\left[
+       (\textstyle\sum_i\E|V_i|^2)^{q/2}+\textstyle\sum_i\E|V_i|^q\right].
+\end{equation}
+Expand $(\sum_{i,j}V_i\cdot V_j)^{q/2}$. A singleton index gives zero. Group other terms by multiplicities $s_j\ge2$ with $\sum_j s_j=q$. Dropping the restriction to distinct indices bounds each pattern by $\prod_j A_{s_j}$, where $A_s=\sum_i\E|V_i|^s$. Interpolating between $A_2$ and $A_q$ bounds the product by $\max\{A_2^{q/2},A_q\}$. There are at most $C_q$ patterns.
+
+Fix $q=64$. By \eqref{eq:projection} and the upper density bound, $\E_\nu|X|^q\le C_q d^{q/2}$ by convexity applied to the sum of coordinate squares. Equation \eqref{eq:moment} in each block gives $\E|V|^q\le C_q(hd)^{q/2}$.
+
+Divide the $k$ positions as equally as possible among $512$ independent groups. In a group of size $s$, use two columns of length $\lfloor s/2\rfloor$ and an extra independent point if needed. Cut the two columns at matching positions into blocks of length $\lceil\sqrt d\rceil$, shortening the last as necessary. Pair opposite blocks as above, independently across pairs. Each column consists of independent $\nu$ points. The group sum $S$ comprises $O(\sqrt d)$ independent terms. By \eqref{eq:moment},
+\[
+ \E|S|^{64}\le C\left[(d^{3/2}L)^{32}+d^{1/2}(d^{3/2})^{32}\right],
+ \qquad
+ \Pr(|S|>d^{7/8})\le C(d^{-8}L^{32}+d^{-15/2}).
+\]
+
+\emph{Cross corrections.} Set $m=\lfloor d/16384\rfloor$ and $E_i=d^{7/8-3i/8}$ for $0\le i\le8$. In the first column of each original group reserve eight disjoint blocks of size $m$ and eight further points. These are predetermined positions among the sampled points. They fit since $8m+8\le\lfloor d/1024\rfloor$ for large $d$, and $m\ge d/32768$.
+
+In round $i=1,\ldots,8$, pair consecutive groups and merge each pair. For a pair $A,B$ with current sums $S_A,S_B$, record both targets before making either change.
+\[
+ v_A=-S_B\ind_{\{|S_B|\le E_{i-1}\}},\qquad
+ v_B=-S_A\ind_{\{|S_A|\le E_{i-1}\}} .
+\]
+On side $A$ use the $i$th reserved block in its leftmost original group. Conditional on the entire pre-change subtree $B$, this block still has product law $\nu^{\otimes m}$. Its points may have entered previous sums, but they have never been changed. We condition on no earlier success events or information from side $A$. Apply Lemma~\ref{lem:shift} to these points with $w=v_A/m$ and $R_1=E_{i-1}/m\le Cd^{-1/8}$, using fresh independent randomisation. For their total displacement $U_A$, conditional independence and \eqref{eq:moment} give
+\[
+ \begin{aligned}
+ \E(|U_A-v_A|^{64}\mid B)&\le C(\sqrt{L/m}\,E_{i-1})^{64},\\
+ \Pr(|U_A-v_A|>E_i/2\mid B)&\le C L^{32}d^{-8}.
+ \end{aligned}
+\]
+The other side uses its stored target and the same argument conditional on $A$. The two displacements can be dependent. If both original sums were within $E_{i-1}$ and both tests pass, the merged sum is $(U_A-v_A)+(U_B-v_B)$ of norm at most $E_i$. All groups continue regardless of the tests, so distinct merged groups remain independent. Each changed point has unconditional density error at most $Cd^{-1/8}$ by integrating its conditional bound.
+
+\emph{Exact terminal correction.} Two groups remain. Store targets by the same rule with threshold $E_8=d^{-17/8}$. In the leftmost original group of each side, try the eight final candidates in order and translate the first one that stays in $K$ by that side's target. If none works, keep all eight unchanged. For a fixed $|v|\le E_8$, the inclusion $(1-|v|)K+v\subset K$ gives
+\[
+ \nu\{x:x+v\notin K\}\le bd|v|\le b d^{-9/8}.
+\]
+Given the opposite group the eight inputs are independent, so failure on one side has probability at most $C d^{-9}$. With all tests passed and both moves made, the sum is exactly zero. Each candidate has output probability on a Borel set $D$ at most $\nu(D)+\nu((D-v)\cap K)\le2b\mu(D)$ conditional on the opposite side. These sixteen positions therefore cost $O(1/k)$ in average density error. Taking a union bound over $512$ initial tests, $1020$ correction blocks and two terminal tests proves \eqref{eq:candidate}.
+\end{proof}
+
+\subsection{Restoration of the marginal law}\label{sec:repair}
+
+We now use the case $k=d$ of Proposition~\ref{prop:candidate} only as a source of partners. Their marginals need an upper bound even when exact uniform mixability at that length is impossible.
+
+\Needspace{9\baselineskip}
+\begin{lemma}[Replacement of lost mass]\label{lem:repair}
+For $d+1\le n\le2d+1$ set $H_n(x)=1/\tau(-x/(n-1))$. Let $\beta\ll\mu$ be a positive measure of mass $p$ with $\int H_n\dd\beta<\infty$. In sufficiently large dimension there is a measure $R_0$ of mass $np$ supported on $\Omega_n$ such that
+\begin{equation}\label{eq:repair}
+ M_n(R_0)=\beta+\gamma,\quad
+ \gamma(K)=(n-1)p,\quad
+ 0\le\gamma\le2(n-1)\left(\int H_n\dd\beta\right)\mu .
+\end{equation}
+\end{lemma}
+\nopagebreak[4]
+\begin{proof}
+For an interior anchor $x$, use Lemmas~\ref{lem:cut} and~\ref{lem:depth} to take a body $Q$ of centroid $y=-x/(n-1)$ with $\mu(Q)\ge1/H_n(x)$. Apply Proposition~\ref{prop:candidate} to the normalised volume of $Q$ and $k=n-1$ after its own affine normalisation. Restrict to success and normalise. The average marginal on $Q$ is at most
+\[
+ \frac{1+Cd^{-1/8}}{1-Cd^{-6}}\,\mu_Q\le2\mu_Q\le2H_n(x)\mu .
+\]
+Thus one can prepend $x$ to a law of $n-1$ partners summing to $-x$ and symmetrise the partner positions.
+
+For $p>0$ take independent samples from $\beta/p$ and fix a realisation entirely in $K^\circ$ whose empirical measures converge weakly to $\beta/p$ and whose empirical means of $H_n$ converge to $\int H_n\dd\beta/p$. This follows from the strong law applied to $H_n$ and a countable dense subset of $C(K)$. For each finite empirical measure mix the preceding configurations atom by atom with total mass $np$. Take a weakly convergent subsequence on $K^n$. The support condition is closed, the first marginal tends to $n\beta$, and the upper bounds on all other marginals pass to the limit against nonnegative continuous tests. Averaging proves \eqref{eq:repair} without a measurable choice of cuts. If $p=0$ take the zero measure.
+\end{proof}
+
+\Needspace{9\baselineskip}
+\begin{proposition}[Approximation with an exact zero sum]\label{prop:approximation}
+Fix $0<a\le1\le b<\infty$. Let $\mu$ be isotropic and let $\nu$ be centred with $a\mu\le\nu\le b\mu$. For all sufficiently large $d$ depending only on $a,b$ and all $d+1\le n\le2d+1$, there is a probability law on $\Omega_n$ with a common marginal $\lambda$ satisfying
+\[
+ \|\lambda-\nu\|_{\infty,\mu}\le C'_{a,b}d^{-1/8}.
+\]
+\end{proposition}
+\nopagebreak[4]
+\begin{proof}
+Take $k=n$ in Proposition~\ref{prop:candidate}. Restrict $P_0$ to success and failure, retaining both masses, to obtain $P_s,P_f$. Write $\sigma=M_n(P_0)$, $\beta=M_n(P_f)$ and $p=\beta(K)$. Since $\beta\le\sigma\le(b+1)\mu$ for large $d$, \eqref{eq:depth} gives
+\[
+ \int H_n\dd\beta\le\|H_n\|_{L^2(\mu)}
+          \|d\beta/d\mu\|_{L^2(\mu)}\le C\sqrt{(b+1)p}.
+\]
+Using Lemma~\ref{lem:repair}, the resulting law before normalisation has
+\[
+ M_n(P_s+R_0)=(\sigma-\beta)+(\beta+\gamma)=\sigma+\gamma,
+ \qquad (P_s+R_0)(K^n)=1+(n-1)p .
+\]
+Normalise and uniformly permute the positions. Its common marginal $\lambda$ has mean zero and
+\begin{equation}\label{eq:approx}
+ \|\lambda-\nu\|_{\infty,\mu}\le
+ C_{a,b}(d^{-1/8}+d\sqrt p+dp)\le C'_{a,b}d^{-1/8}.
+\end{equation}
+Here we used $p\le Cd^{-6}$ from \eqref{eq:candidate}.
+\end{proof}
+
+\section{Explicit dimension bounds for the uniform law}\label{sec:uniform}
+
+The proof of Theorem~\ref{thm:main} uses the logarithmic isoperimetric estimate of \citet{Klartag} and the transport central limit theorem of \citet{CFP}. Here we derive explicit bounds by a separate argument. We first establish the transport and density estimates for a coupling of four rows. We then control the negative part of a putative separating function and rule out separation in Theorem~\ref{thm:explicit} (Section~\ref{sec:price}).
+
+\subsection{Analytic inputs for the explicit bounds}\label{sec:analytic}
+
+We return to isotropic coordinates and give a separate proof for the uniform marginal. It uses the cuts and the small-depth estimate of Section~\ref{sec:geometry}. Neither the asymptotic candidate bound nor the density iteration is used.
+
+Let $X\sim\mu$ be isotropic. We require a symmetric matrix field $T=T(X)$ such that, for smooth scalar tests $f$, positive semidefinite $H$, and unit $u$,
+\begin{equation}\label{eq:stein}
+ \begin{aligned}
+ \E[X f(X)]&=\E[T(X)\nabla f(X)],\\
+ \E\tr(HTHT)&\le2\tr(H^2),\qquad
+ \E(u\cdot X)^4\le9 .
+ \end{aligned}
+\end{equation}
+We use the moment-map Stein kernel of \citet[Theorem~2.3]{Fathi}. \citet[Theorem~2.5 and Lemma~2.7]{Letwin} supplies the trace bound for this kernel. Take the interior of $K$ with constant potential $\log|K|$. A smooth cutoff equal to one near $K$ permits arbitrary smooth tests. The rank-one case of Letwin's Theorem~1.2 gives $\Var((u\cdot X)^2)\le8$. Our other input, for locally Lipschitz tests, is
+\begin{equation}\label{eq:poincare}
+              \Var_\mu f\le P\int|\nabla f|^2\dd\mu .
+\end{equation}
+For dimension-free bounds see \citet[Theorem~1.1]{BKL} and \citet[Theorem~6.1]{SZ}. For isotropic log-concave laws, \citet[Theorem~1.1]{BK} give the explicit bound $P=25$, and the Lean formalisation of \citet{Zhao} gives $P=14$. Only whitened volume laws, including those of cuts, need to satisfy \eqref{eq:stein} and \eqref{eq:poincare}.
+
+We use the following transport length bound \citep[Theorem~3.29(B) and Proposition~3.30, p.~53]{AG}. A continuous curve of probability laws $\eta_t$ on $\R^d$ with finite second moments, satisfying the continuity equation $\partial_t\eta_t+\operatorname{div}(\eta_t v_t)=0$, has
+\[
+ W_2(\eta_a,\eta_b)\le\int_a^b\|v_t\|_{L^2(\eta_t)}\dd t
+\]
+for Borel velocities with integrable $L^2(\eta_t)$ norm. We first work on compact subintervals of the interior and then use $W_2$ continuity at the endpoints.
+
+For the standard bound of $W_2$ by Stein discrepancy see \citet[Proposition~3.1]{LNP}. To obtain the constant below we combine two orthogonal representations of the interpolation velocity.
+
+\Needspace{9\baselineskip}
+\begin{lemma}[Coupling two rows]\label{lem:gauss}
+For $l\ge2000$, a sum $S_l$ of $l$ independent volume samples admits a coupling to a standard Gaussian $G$ with
+\begin{equation}\label{eq:gauss}
+             \E|S_l-\sqrt l\,G|^2\le0.59^2d.
+\end{equation}
+Two rows of lengths $l,k\ge2000$, $|l-k|\le1$, can therefore be coupled so that each has its product law and their combined sum $S$ satisfies $\E|S/2|^2\le0.35d$.
+\end{lemma}
+\nopagebreak[4]
+\begin{proof}
+Let $U=T-I$ so $\E U=0$ by linear tests. The map $\mathcal M(H)=\E[UHU]$ is self-adjoint on symmetric matrices with the Hilbert--Schmidt inner product. For $H\succeq0$, $\tr(H\mathcal M(H))\le\tr(H^2)$ by \eqref{eq:stein}. In an eigenbasis for general $H$ the quadratic form is $\sum_{ij}h_i h_j\E U_{ij}^2$. Its absolute value is bounded by the form at $|H|$. Thus the operator norm is at most one. Taking $H=I$ gives
+\[
+ \E\tr(U^2)\le d,\qquad \tr((\E U^2)^2)\le d .
+\]
+
+Let $X_1,\ldots,X_l$ be independent with law $\mu$, and $G'$ independent standard Gaussian. Write $U_i=U(X_i)$, $c=\sqrt{1-s^2}$, and $Y_s=cS_l/\sqrt l+sG'$ for $0<s<1$. Define
+\[
+ \begin{aligned}
+ R_1&=\frac1l\sum_i U_iG',\\
+ R_2&=\frac{s}{c\sqrt l(l-1)}\sum_{i\ne j}U_iX_j
+           -\frac1{l(l-1)}\sum_{i\ne j}U_iU_jG'.
+ \end{aligned}
+\]
+Both $-R_1$ and $-R_2$ have the same conditional expectation given $Y_s$ as $\partial_sY_s$. Indeed, testing the derivative against a smooth compactly supported vector field $a(Y_s)$, Stein's identity and Gaussian integration by parts give
+\[
+ \E[\partial_s Y_s\cdot a(Y_s)]
+    =-\frac{s}{l}\sum_i \E\langle U_i,\nabla a(Y_s)\rangle_{\HS}.
+\]
+This is the pairing with $-R_1$. For $R_2$, apply the Stein identity in $X_j$ to its first sum, obtaining matrices $U_i(I+U_j)$. Gaussian integration by parts in its second sum cancels the products $U_iU_j$.
+
+The two representatives are orthogonal in $L^2$. A cross term contains either a single $G'$ or a centred matrix occurring only once. The two sums in $R_2$ are likewise orthogonal. In each ordered-pair square only identical or reversed pairs can contribute. Use Cauchy--Schwarz for the reversed pairs and
+\[
+ \E|U_iX_j|^2\le d,\qquad
+ \E|U_iU_jG'|^2=\tr((\E U^2)^2)\le d\qquad(i\ne j).
+\]
+We obtain
+\[
+ \E|R_1|^2\le d/l,\qquad
+ \E|R_2|^2\le(d/l)r_l(s),\qquad
+ r_l(s)=\frac{2ls^2/(1-s^2)+2}{l-1}.
+\]
+The conditional velocity $\E[\partial_sY_s\mid Y_s]$ solves the continuity equation by differentiation of smooth tests. Conditional Jensen applied to $-(r_lR_1+R_2)/(1+r_l)$ bounds its $L^2$ norm by $\sqrt{d/l}\sqrt{r_l/(1+r_l)}$. These velocities may be chosen jointly measurable by disintegration with the time variable. Integrate the length bound and pass to the endpoints by $L^2$ continuity of $Y_s$. The integrand below decreases with $l$ and increases with $s$.
+\[
+ \int_0^1\sqrt{\frac{2ls^2+2(1-s^2)}{2ls^2+(l+1)(1-s^2)}}\dd s<0.59 .
+\]
+A right sum with $512$ equal subintervals at $l=2000$ is below $0.588225$ as detailed in Appendix~\ref{sec:cert}. Scaling by $\sqrt l$ proves \eqref{eq:gauss}.
+
+Couple the two row sums to $G,-G$ and recover rows by disintegration as in Section~\ref{sec:blocks}. Write the sums as $\sqrt l G+E_1$ and $-\sqrt k G+E_2$, and put $e_i=\E|E_i|^2$. Their second moments $ld,kd$ give $\E(G\cdot E_1)=-e_1/(2\sqrt l)$ and $\E(G\cdot E_2)=e_2/(2\sqrt k)$. Consequently
+\[
+ \E|S|^2\le(\sqrt l-\sqrt k)^2d+\sqrt{k/l}\,e_1+\sqrt{l/k}\,e_2+2\sqrt{e_1e_2}.
+\]
+With $m_0=2000$, the resulting bound on $\E|S/2|^2/d$ is $1/(16m_0)+0.59^2(1+1/(16m_0^2))<0.35$.
+\end{proof}
+
+The first estimate follows from the interpolation argument in \citet[Theorem~2.1 and Lemma~2.2]{Peyre} and the Poincar\'e inequality. See also \citet[Theorem~1.1]{Liu} for transportation--variance bounds. We retain the dependence on the density lower bound $1-z$ to estimate the cost of successive corrections.
+
+\Needspace{14\baselineskip}
+\begin{lemma}[Cost of a density change]\label{lem:cost}
+If $\int g\dd\mu=0$, $g\in L^2(\mu)$, and $g\ge-z$ for $0\le z\le1$, there is a coupling from $\mu$ to $(1+g)\mu$ with
+\begin{equation}\label{eq:cost}
+       \E|X'-X|^2\le\frac{4P\|g\|_2^2}{(1+\sqrt{1-z})^2}.
+\end{equation}
+For either $(\alpha,\kappa)=(1.482,1.482)$ or $(6.3,1.04)$ and any $w$ with $\alpha|w|\le z\le1$, we can choose the change to realise
+\begin{equation}\label{eq:step}
+ \begin{aligned}
+ \E(X'-X)&=w,\quad \|g\|_\infty\le\alpha|w|,\quad\|g\|_2\le\kappa|w|,\\
+ \E|X'-X|^2&\le A|w|^2,\qquad A=\frac{4P\kappa^2}{(1+\sqrt{1-z})^2}.
+ \end{aligned}
+\end{equation}
+The replacements can be made by measurable kernels.
+\end{lemma}
+\nopagebreak[4]
+\begin{proof}
+On the closure in $L^2(\mu)$ of smooth gradients, \eqref{eq:poincare} and Riesz representation give a vector field $W$ with $\int fg\dd\mu=\int\nabla f\cdot W\dd\mu$ and $\|W\|_2\le\sqrt P\|g\|_2$. The curve $(1+sg)\mu$ with velocity $W/(1+sg)$ satisfies the continuity equation for $0<s<1$. Integrate the speed bound $\|W\|_2/\sqrt{1-sz}$ and use compact support for endpoint continuity. Squaring gives \eqref{eq:cost}.
+
+The mean vectors $\int xq(x)\dd\mu(x)$ from centred $q$ with $\|q\|_\infty\le\alpha$, $\|q\|_2\le\kappa$ form a compact convex set by weak compactness in $L^2(\mu)$. To include the unit ball it suffices to obtain projection at least one in each unit direction $u$. Then scale by $|w|$ and apply \eqref{eq:cost}.
+
+\emph{Median choice.} For $Z=u\cdot X$ let $m$ be the median and $b_0>0$ the projection density there. The density is continuous in the interior by concavity of the appropriate root of section volumes. Write $a_1,a_2$ for the expected distances to $m$ conditional on the respective sides. The conditional survival functions of the distances lie between $(2-e^{2b_0v})_+$ and $e^{-2b_0v}$ for $v\ge0$. These follow from the tangents at $m$ to the logarithms of the two tail probabilities, using the opposite tail for the lower bound. Thus
+\[
+ (2\log2-1)/(2b_0)\le a_i\le1/(2b_0).
+\]
+The second moment bound for a log-concave survival function in Section~\ref{sec:geometry} gives
+\[
+ 1=\Var Z\le a_1^2+a_2^2-(a_1-a_2)^2/4 .
+\]
+As $\min(a_1,a_2)/\max(a_1,a_2)>0.386$, we have
+\[
+ \frac1{(\E|Z-m|)^2}\le3-\frac{4a_1a_2}{(a_1+a_2)^2}
+              \le3-\frac{4\cdot0.386}{1.386^2}<1.482^2 .
+\]
+Take $q=1.482\sgn(Z-m)$. Enlarging both constants to $1.5$ also works.
+
+\emph{Truncated linear choice.} Let $L_0=\max(-6,\min(6,Z))$. For $v\ge0$, $(v-6)_+\le4v^3/(27\cdot36)$ and $(v-6)_+\le v^2/24$. From \eqref{eq:stein}, $\E ZL_0\ge26/27$, $|\E L_0|\le1/24$ and $\E L_0^2\le1$. Therefore $q=(27/26)(L_0-\E L_0)$ has the required projection and norms.
+
+\emph{Measurability.} For fixed $\alpha,\kappa,z$ the admissible couplings form nonempty compact sections in the space of probabilities on $K^2$. Their graph is closed. In particular, the $L^2$ constraint on the second marginal $\eta$ is equivalent to $|\int f\dd(\eta-\mu)|\le\kappa|w|\|f\|_2$ for all continuous tests $f$. The two density bounds are closed by testing against nonnegative continuous functions. Use successive finite closed covers of diameters tending to zero, choosing at each stage the first piece intersecting the section and all previously chosen pieces. These tests are Borel by compact projection for each finite choice. The nested intersections give a Borel choice. For random $w$ independent of the fresh input, disintegrate the selected law with respect to $(w,X)$ and use independent auxiliary randomness.
+\end{proof}
+
+\subsection{Coupling four rows by successive corrections}\label{sec:schedule}
+
+Fix one line of the following table. Each decimal in the proof denotes an exact rational number.
+\[
+ \begin{array}{rrrrrr}
+ \toprule
+ P&d_*&F&B_*&C&N_0\\
+ \midrule
+ 14&9000 &0.27&673.9&1.8127&1637\\
+ 25&14000&0.24&992.7&1.8654&2655\\
+ \bottomrule
+ \end{array}
+\]
+Take $d\ge d_*$ and $d+1\le n\le2d+1$. A configuration has $m$ positions, split as equally as possible into two groups, each split as equally as possible into two rows. The four rows together form a single configuration. We use this arrangement in two ways.
+\begin{itemize}
+ \item For $m=n$, take $t=\lfloor Fn/4\rfloor$ initial positions per row and replace each point there by a sample coupled to a specified centred tilt $(1+g_0)\mu$, with $|g_0|\le1$ and mean squared displacement at most $PQ$.
+ \item For $0.995n\le m\le n$ on any body, use $t=0$ and no tilt. This supplies partners, even if $m<d$.
+\end{itemize}
+In the first case we require $\int g_0\dd\mu=0$ and $\int xg_0\dd\mu=0$. Take any $Q\ge0$ for which the stated coupling cost is at most $PQ$. Section~\ref{sec:price} supplies such a coupling for each tilt used there. In the second case set $Q=0$. The letter $Q$ in this subsection denotes a scalar.
+
+\Needspace{9\baselineskip}
+\begin{proposition}[Four-row estimates]\label{prop:four}
+Put $V=0.35+PQF/4$. There are outputs $Y_i$ and a failure event $E$ such that $\sum_iY_i=0$ on $E^c$ and
+\begin{equation}\label{eq:fail}
+ p=\Pr(E)\le4Vd_*/B_*^2 .
+\end{equation}
+Within each row the conditional output densities relative to $\mu$ are $1+g_0$ at the tilted positions and $1+g_i$ elsewhere. In the latter positions there are predictable bounds $\|g_i\|_\infty\le b_i\le1$ with
+\begin{equation}\label{eq:density}
+             \sum_{i\ {\rm untilted}}\E b_i\le4C\sqrt{Vn}+8 .
+\end{equation}
+With no tilt, conditioning on success gives a law of $m$ partners of average marginal at most $1.08\mu$.
+\end{proposition}
+\nopagebreak[4]
+\begin{proof}
+Take the two groups independently, coupling rows within each group as in Lemma~\ref{lem:gauss}. The shortest row has length at least $0.995n/4-1>2000$. Record both original group sums $S_1,S_2$. Each row in group one is to move by $-S_2/2$, and each row in group two by $-S_1/2$.
+
+For each row use a filtration containing the other group's original samples and this row's own previously read inputs and auxiliary randomisation. The unused inputs in this row still form a product of volume laws. In particular the history of the possibly dependent row in the same group is excluded. Perform the $t$ initial replacements independently within the row. Their total displacement $U_0$ is a sum of centred independent terms, independent of the opposite sum $S'$. The initial residual $v_0=-S'/2-U_0$ satisfies
+\[
+              \E|v_0|^2\le0.35d+PQt\le Vn .
+\]
+
+\emph{One correction.} Take a step of size parameter $s$ with constants in \eqref{eq:step}, $\alpha s\le z\le1$. Given radii $b\ge r>0$ before and after the step, require
+\begin{equation}\label{eq:radius}
+               (b-s)^2+(A-1)s^2\le r^2 .
+\end{equation}
+If the current residual $v$ has norm greater than $b$, declare the row failed and leave subsequent inputs unchanged. Otherwise use \eqref{eq:step} with $w=sv/b$, and denote the realised displacement by $\Delta$. Conditional expectation in the row filtration gives
+\begin{equation}\label{eq:contract}
+ \E_-\frac{|v-\Delta|^2}{r^2}\le
+ \frac{|v|^2}{b^2}\frac{(b-s)^2+(A-1)s^2}{r^2}
+ \le\frac{|v|^2}{b^2},\quad b_i=\alpha s|v|/b .
+\end{equation}
+Take $b_i=0$ on already failed rows or unused positions.
+
+Reserve two terminal inputs per row and check the final radius $1/n$. If it is respected, attempt to translate an input by $v$, accepting the first of the two translations that stays in $K$. Keep all other points. Conditional on the past, simultaneous rejection has probability at most $d^2|v|^2\le n^2|v|^2$ by the unit ball inclusion. Each terminal output has conditional density at most two, hence $b_i=1$ suffices.
+
+Before each step charge a row its squared residual divided by the squared current radius. On crossing the radius replace this value by one and keep it there. Use the failure indicator at the end. Equation \eqref{eq:contract} and the terminal estimate make these charges a nonnegative supermartingale. If $B$ is the starting radius and $H=\sum\alpha s$ over correction steps, then for each row,
+\[
+ \Pr(\text{row fails})\le Vn/B^2,\qquad
+ \sum_{\rm corrections}\E b_i\le H\sqrt{Vn}/B .
+\]
+The latter follows by Cauchy--Schwarz at each step. Run all rows to completion without stopping another row when one fails. On joint success the total displacement is $-S_1-S_2$. The estimates \eqref{eq:fail} and \eqref{eq:density} follow by addition once we construct a schedule with
+\begin{equation}\label{eq:BH}
+                    B\ge B_* n/d_*,\qquad H\le CB .
+\end{equation}
+
+\emph{Base schedule.} Work backwards from a radius at most $1/d_*$. For $N_0=\lfloor(1-F)d_*/4\rfloor-5$ steps use the two choices of Lemma~\ref{lem:cost}. At each step the integer construction in Appendix~\ref{sec:cert} chooses an admissible $b>r$ satisfying \eqref{eq:radius}. Its output has the following outward-rounded bounds.
+\[
+ \begin{array}{rrrr}
+ \toprule
+ d_* & B_{\rm base}\ \text{lower bound}&H_{\rm base}\ \text{upper bound}&CB_*\\
+ \midrule
+ 9000&673.9976&1221.545&1221.57853\\
+ 14000&992.7662&1851.688&1851.78258\\
+ \bottomrule
+ \end{array}
+\]
+The actual terminal radius of this base schedule is $\lfloor10^{12}/d_*\rfloor/10^{12}$. It may be increased to $1/d_*$ without invalidating the last inequality \eqref{eq:radius}. The preceding radius is larger than $1/d_*$, as also checked in the certificate.
+
+\emph{Extension to longer rows.} Put $e=n-d_*$. At the small-radius end, work backwards from $1/n$ to $1/d_*$ with the truncated linear choice, $z=0.001$, $s=r/30$, $b=61r/60$, shortening the final increase as needed. Here $\alpha s=0.21r\le z$, $A\le28$, and $(59/60)^2+27/900\le1$. Since $(61/60)^j\ge1+j/60$ and $d_*\ge9000$, at most $\lceil e/150\rceil$ steps suffice. Their contribution to $H$ is at most $0.21\cdot61/d_*<0.002$ by a geometric sum.
+
+At the large-radius end add $\lceil e/8\rceil$ steps with $\alpha=\kappa=1.5$, $s=2/3$, $z=1$, $A=9P$ and $b=r+3/5$. Indeed $(r-1/15)^2+(9P-1)4/9\le r^2$ at $r=B_*$ and thereafter. Each such step adds one to $H$ and $3/5$ to $B$. Since $B_*/d_*\le3/40$ and $C\ge5/3$, \eqref{eq:BH} follows from the table. Altogether the schedule uses at most $(1-F)n/4-3$ correction positions, since $1/150+1/8\le(1-F)/4$. This fits alongside $t$ tilted and two terminal inputs in each row of length at least $n/4-1$. In the partner case it fits alongside the two terminal inputs since $0.995\ge1-F$.
+
+Finally, with $t=0$ and $V=0.35$, the unconditional average marginal is bounded above by $[1+(4C\sqrt{0.35n}+8)/m]\mu$. Restricting to success and normalising costs at most the reciprocal of $1-1.4d_*/B_*^2$. Both parameter sets satisfy
+\begin{equation}\label{eq:partner}
+ \frac{1+(4C\sqrt{0.35/d_*}+8/d_*)/0.995}{1-1.4d_*/B_*^2}<1.08 .
+\end{equation}
+The same estimate holds after affine normalisation and inversion on any full-dimensional cut, relative to that cut's normalised volume.
+\end{proof}
+
+\subsection{The negative part of a separating function}\label{sec:anchors}
+
+The next argument applies to a continuous function, called a price, satisfying
+\begin{equation}\label{eq:feasible}
+ \sum_{i=1}^n f(x_i)\ge0\ \text{on }\Omega_n,\qquad
+ \int f^+\dd\mu=\int f^-\dd\mu=1/2,
+\end{equation}
+where $f^\pm=\max\{\pm f,0\}$. Continue to use the parameters of Section~\ref{sec:schedule}.
+
+\Needspace{9\baselineskip}
+\begin{lemma}[Repeated anchors]\label{lem:negative}
+For $M=2.52\sqrt d$ we have
+\begin{equation}\label{eq:tail}
+                    \int(f^{-}-M)_+\dd\mu<1/20000 .
+\end{equation}
+\end{lemma}
+\nopagebreak[4]
+\begin{proof}
+Use $k$ copies of $x$ in one configuration, with $m=n-k\ge0.995n$. Suppose $Q\subset K$ has centroid $y=-kx/m$. Give the $m$ partners the law of Proposition~\ref{prop:four} conditioned on success on $Q$. It has sum $my$. Integrating \eqref{eq:feasible} gives
+\[
+                  f^-(x)\le\frac{1.08\,m}{2k\mu(Q)}.
+\]
+If $|y|\le2/3$, the median choice with $\alpha=\kappa=1.5$ in Lemma~\ref{lem:cost} produces a probability of mean $y$ dominated by $2\mu$. Thus Lemma~\ref{lem:cut} gives $\mu(Q)\ge1/2$. For general interior $y$ use $\mu(Q)\ge\tau(y)$.
+
+The following choices hold for interior $x$, with $r=|x|$.
+\[
+ \begin{array}{lll}
+ \toprule
+ \text{Radius}& k &\text{Upper bound on }f^-(x)\\
+ \midrule
+ r\le1.5\sqrt d & \lfloor0.44n/\sqrt d\rfloor & 2.52\sqrt d\\
+ 1.5\sqrt d<r\le2\sqrt d & \lfloor0.32n/\sqrt d\rfloor &4\sqrt d\\
+ 2\sqrt d<r\le2d/3 & 1 & 2.16d\\
+ 2d/3<r & 1 & 1.08d/\tau(-x/(n-1))\\
+ \bottomrule
+ \end{array}
+\]
+For the first two rows let $\alpha$ be the numerator coefficient and $c\sqrt d$ the upper radius. Then
+\[
+ \frac{\alpha-1/\sqrt d}{\sqrt d}\le\frac{k}{n}\le
+ \frac{\alpha}{\sqrt d}<0.005,\qquad
+ |y|\le\frac{c\alpha}{1-\alpha/\sqrt d}\le2/3 .
+\]
+Using $1.08/(\alpha-1/\sqrt d)\le2.52$ or $4$, respectively, proves those rows. For the last two use $d\le n-1\le2d$ and Lemma~\ref{lem:depth}.
+
+To integrate the table, put $A(s)=\E\exp(s(|X|-\E|X|))$. Applying \eqref{eq:poincare} to the half exponential gives $(1-Ps^2/4)A(s)\le A(s/2)^2$. Set $s=1.8/\sqrt P$. Iterating and using $2^j\log A(s/2^j)\to0$ with
+\[
+ -\log(1-0.81/4^j)\le-4^{-j}\log(1-0.81)
+\]
+gives $A(s)\le(1-0.81)^{-2}<30$. Since $\E|X|\le\sqrt d$,
+\[
+ \Pr(|X|>\sqrt d+v)\le30e^{-1.8v/\sqrt P},\qquad v\ge0 .
+\]
+In particular $\Pr(|X|>2d/3)\le30e^{-d/5}$ in both ranges.
+
+For the smallest depths we use $\tau(0)\ge1/e$, a consequence of \citet[Theorem~2]{Grunbaum}. Indeed each continuous projection $Z$ with survival function $H$ has $H(Z)$ uniform, so $\log H(\E Z)\ge\E\log H(Z)=-1$. By the segment property and \eqref{eq:rare}, summing over layers $s_j/2<\tau(-x/d)\le s_j$, $s_j=d^{-14}2^{-j}$, gives
+\[
+ \int_{\tau(-x/d)\le d^{-14}}\frac{\dd\mu(x)}{\tau(-x/(n-1))}
+ \le2d^{14}(60/d)^d\sum_{j\ge0}2^{j(1-d/4)}
+ \le4d^{14}(60/d)^d .
+\]
+Elsewhere the reciprocal is at most $d^{14}$. Therefore
+\begin{equation}\label{eq:tailbudget}
+ \begin{aligned}
+ \int(f^{-}-M)_+\dd\mu
+ &\le120\sqrt d\,e^{-0.9\sqrt{d/P}}+64.8d\,e^{-1.8\sqrt{d/P}}\\
+ &\quad+1.08d^{15}\left[30e^{-d/5}+4(60/d)^d\right].
+ \end{aligned}
+\end{equation}
+All four terms decrease from their respective starting dimensions. For the first two use $0.9\sqrt{d/P}\ge21$. For the last two the logarithmic derivatives are $15/d-1/5$ and $15/d+\log(60/d)-1$. At either starting value the sum is below $0.000012$ by the rational bounds of Appendix~\ref{sec:cert}. This implies \eqref{eq:tail}.
+\end{proof}
+
+\Needspace{14\baselineskip}
+\subsection{Separation and a common failure event}\label{sec:price}
+
+\Needspace{9\baselineskip}
+\begin{theorem}[Explicit uniform bounds]\label{thm:explicit}
+Assume the Stein and fourth moment estimates in \eqref{eq:stein} and the Poincar\'e inequality \eqref{eq:poincare} for every isotropic volume law in the dimension under consideration. Then $\mu_K$ is $n$-completely mixable for every $n\ge d+1$ under either of the following parameter choices.
+\[
+        P=14,\quad d\ge9000,\qquad\qquad P=25,\quad d\ge14000 .
+\]
+\end{theorem}
+\nopagebreak[4]
+\begin{proof}
+By Section~\ref{sec:exact} we may assume that $\mu$ is isotropic and $d+1\le n\le2d+1$. Choose the corresponding parameters from Section~\ref{sec:schedule}. The probability laws on $\Omega_n$ have a compact convex image under $M_n$ in the weak topology. If $\mu$ is outside the image, a continuous function strictly separates it. Choose the sign so that its $\mu$-mean lies strictly below the minimum average on $\Omega_n$. Subtract its $\mu$-mean, subtract a best linear approximation in $L^1(\mu)$, and divide by the resulting $L^1$ norm. The minimum distance is attained by finite dimensionality, and it is positive since continuous functions agreeing on a full volume set agree on $K$. Linear functions sum to zero on $\Omega_n$. This gives $f$ satisfying \eqref{eq:feasible}, with
+\[
+                 \int f\dd\mu=0,\qquad D(f)=\|f\|_1=1 .
+\]
+By the duality used in Corollary~\ref{cor:price}, take $|h|\le1$ with $\int xh\dd\mu=0$ and $\int fh\dd\mu=1$. In particular $h=-1$ almost everywhere on $\{f<0\}$.
+
+\emph{A centred tilt.} Write $\bar h=\int h\dd\mu$, $u=\sqrt{(1+\bar h)/2}$, and $g_0=(\bar h-h)/2$. The law $(1+g_0)\mu$ has mean zero, density in $[0,2]$, and
+\[
+ \int f(1+g_0)\dd\mu=-1/2,\qquad
+ \int f^-(1+g_0)\dd\mu=(1+u^2)/2 .
+\]
+Since $g_0\ge-(1-u^2)$ and $\|g_0\|_2^2\le(1-\bar h^2)/4$, \eqref{eq:cost} bounds the mean squared displacement by $Pq(u)$ with
+\[
+                         q(u)=\frac{4u^2(1-u)}{1+u}.
+\]
+Use any upper bound $Q\ge q(u)$ in Proposition~\ref{prop:four} with $m=n$. Put $F_n=4\lfloor Fn/4\rfloor/n$.
+
+\emph{Loss on failure.} In each row use the filtration of Proposition~\ref{prop:four} and set
+\[
+ Z_i=\min(f^-(Y_i),M),\qquad m_i=\E_{i-}Z_i,\qquad
+ a_i=\E_{i-}f(Y_i).
+\]
+For $\lambda=0.75$ write $J=(e^\lambda-1)/\lambda<1.49$. A chord bound on the exponential gives $\E_{i-}e^{\lambda Z_i/M}\le e^{\lambda Jm_i/M}$. Iteration in a single row $R$ gives
+\[
+        \E\exp\left[\frac{\lambda}{M}\sum_{i\in R}(Z_i-Jm_i)\right]\le1 .
+\]
+For the event $E$ that any of the four rows fails, conditional Jensen therefore yields
+\begin{equation}\label{eq:entropy}
+ \E\left[\ind_E\sum_{i\in R}Z_i\right]
+ \le J\E\left[\ind_E\sum_{i\in R}m_i\right]
+      +\frac{Mp}{\lambda}\log(1/p).
+\end{equation}
+For $p>0$ the exponential has expectation at most $1/p$ conditional on $E$, and at $p=0$ we use continuity. This step uses no measurability of $E$ in a single row. We apply \eqref{eq:entropy} four times to the same event.
+
+The unconditional density at every position is at most two. By Lemma~\ref{lem:negative}, the negative price beyond the cutoff costs at most $0.0001$ on average. Since the total price on success is nonnegative,
+\begin{equation}\label{eq:price}
+ \begin{aligned}
+ 0&\le\frac1n\E\left[\ind_{E^c}\sum_i f(Y_i)\right]\\
+ &\le\frac1n\sum_i\E[a_i+J\ind_E m_i]
+       +\frac{4M}{\lambda n}p\log(1/p)+0.0001 .
+ \end{aligned}
+\end{equation}
+A tilted position has $a_i=-1/2$ and $m_i\le(1+u^2)/2$. At other positions,
+\[
+                 a_i+J\ind_E m_i\le b_i+(J/2)\ind_E .
+\]
+Indeed $a_i\le b_i$ on all outcomes by centring. On $E$ replace $m_i$ by the conditional untruncated negative expectation and combine terms. The result is at most
+\[
+ J/2+\int[f^++(J-1)f^-]g_i\dd\mu\le J/2+b_i
+\]
+because $1\le J\le2$. This accounts for the density cost once.
+
+\emph{Five intervals.} The tilt cost is maximised at $(\sqrt5-1)/2$, with value below $0.3607$. Partition $[0,1]$ at the successive right endpoints $b'$ below, starting at zero. In each interval $q(u)\le Q$ by the global maximum for the first and the left endpoint value thereafter. Put $V_Q=0.35+PQF/4$. The two pairs of columns give $4V_Qd_*/B_*^2\le p_*<1/e$ and $\log(1/p_*)\le L_*$.
+\[
+ \begin{array}{rrrrrr}
+ \toprule
+ b' & Q & p_*\ (14)&L_*\ (14)&p_*\ (25)&L_*\ (25)\\
+ \midrule
+ 0.65&0.3607&0.05477&2.905&0.05064&2.984\\
+ 0.68&0.3585&0.05461&2.908&0.05045&2.987\\
+ 0.72&0.3524&0.05415&2.916&0.04993&2.998\\
+ 0.80&0.3376&0.05304&2.937&0.04867&3.023\\
+ 1.00&0.2845&0.04906&3.015&0.04415&3.121\\
+ \bottomrule
+ \end{array}
+\]
+Use $F-4/n\le F_n\le F$, $\sqrt d/n\le1/\sqrt{d_*}$ and monotonicity of $p\log(1/p)$ on $[0,p_*]$. Combining \eqref{eq:fail}, \eqref{eq:density} and \eqref{eq:price} gives
+\begin{equation}\label{eq:budget}
+ \begin{aligned}
+ 0\le {}&-F/2+4C\sqrt{V_Q/d_*}+10/d_*+0.0001\\
+         &+p_*\left[\frac{1.49(1+F(b')^2)}2+
+                    \frac{4\cdot2.52 L_*}{0.75\sqrt{d_*}}\right] .
+ \end{aligned}
+\end{equation}
+The term $10/d_*$ covers the eight terminal candidates and rounding the number of tilted positions. Appendix~\ref{sec:cert} verifies that the right side is strictly below $-0.00209$ for $P=14$ and $-0.00089$ for $P=25$ throughout the five intervals. The contradiction puts $\mu$ in the compact convex image. Random permutation gives every marginal, and the concatenation and affine transformation of Section~\ref{sec:exact} complete the proof.
+\end{proof}
+
+\paragraph{The remaining dimensions.} The estimate in \eqref{eq:approx} need not be small enough to permit the iteration in low dimensions. In particular, the argument leaves open the case of three points in an arbitrary planar convex body.
+
+\proofappendix
+\section{Rational bounds for the corrections}\label{sec:cert}
+
+Here we give the rational bounds used in the proof of Theorem~\ref{thm:explicit}. Each inequality is decided before conversion to decimals. The extension to all larger dimensions follows from Proposition~\ref{prop:four}.
+
+\paragraph{Scalar bounds.}
+Use $D=10^{12}$ here and round square roots of a nonnegative rational $x$ down by $\lfloor\sqrt{\lfloor D^2x\rfloor}\rfloor/D$ or up by adding $1/D$ to that expression. At $s=i/512$, $1\le i\le512$, round the integrand in Lemma~\ref{lem:gauss} up. The average is below $0.588225$. For $0\le x<m+2$, put $T_m(x)=\sum_{i=0}^m x^i/i!$. We use
+\[
+ T_m(x)\le e^x\le T_m(x)+
+           \frac{x^{m+1}}{(m+1)!}\frac1{1-x/(m+2)}.
+\]
+The choice $m=40$ suffices for $x=0.693,0.75,1$ and the tabulated $L_*$. In particular $e^{0.693}<2$ and $p_*T_{40}(L_*)>1$. For \eqref{eq:tailbudget} use $T_{90}(21)$ for the first two exponential denominators (squaring for the second) and $e>2$ for the third.
+
+\paragraph{Backward iteration.}
+Let $[x]_\downarrow=\lfloor Dx\rfloor/D$ and $[x]_\uparrow=\lceil Dx\rceil/D$. Start with $r=[1/d_*]_\downarrow$. Use both kernel choices in Lemma~\ref{lem:cost} and every $z$ in the following set divided by $1000$.
+\[
+ \begin{aligned}
+ &1,2,5,10,20,50,100,200,300,400,500,600,700,\\
+ &750,800,840,900,940,970,980,990,995,998,999,1000 .
+ \end{aligned}
+\]
+For each choice compute
+\[
+ \begin{aligned}
+ A'&=\left[\frac{4P\kappa^2}{(1+[\sqrt{1-z}]_\downarrow)^2}\right]_\uparrow,
+ &T'&=[\sqrt{A'(A'-1)}]_\downarrow+1/D,\\
+ s&=[\min\{z/\alpha,r/T'\}]_\downarrow,
+ &b&=s+[\sqrt{r^2-[(A'-1)s^2]_{D^2}}]_\downarrow .
+ \end{aligned}
+\]
+Here $[x]_{D^2}=\lceil D^2x\rceil/D^2$. Keep the first largest $b$ in the order displayed, taking the median choice first. Check $b>r$, $\alpha s\le z$ and $(b-s)^2+(A'-1)s^2\le r^2$. Add $[\alpha s]_\uparrow$ to the cost and replace $r$ by $b$. Repeating $N_0$ times gives the table in Section~\ref{sec:schedule}. Since $A'\ge A$, each selected step is feasible.
+
+\Needspace{13\baselineskip}
+\paragraph{Final comparisons.}
+With the directed square roots above, the following entries are strict lower bounds for the negative of the right side of \eqref{eq:budget}. Each cell is checked separately before any conversion to floating point.
+\[
+ \begin{array}{rrrrrr}
+ \toprule
+ P\ \backslash\ b' &0.65&0.68&0.72&0.80&1.00\\
+ \midrule
+ 14&0.00226&0.00209&0.00226&0.00286&0.00629\\
+ 25&0.00094&0.00089&0.00124&0.00228&0.00716\\
+ \bottomrule
+ \end{array}
+\]
+In both cases the smallest of the unrounded certified margins occurs on $[0.65,0.68]$. In passing from a finite check to all higher dimensions we use the step extension in Section~\ref{sec:schedule} and the termwise monotonicity of \eqref{eq:tailbudget}. This computation supplies upper bounds on the starting dimension only.
+
+\par\bigskip
+\begingroup
+\small\setstretch{1.08}
+\setlength{\parskip}{4pt}
+\pdfbookmark[1]{Declaration of generative AI and AI-assisted technologies}{ai-use}
+\noindent\textbf{Declaration of generative AI and AI-assisted technologies}\par\nopagebreak
+\noindent This research was conducted with the assistance of OpenAI Codex. Discussions with Codex began during the study of zero-sum avoidance and continued throughout the development of the high-dimensional results and their proofs. Drawing on these exchanges, this study adapted a Gaussian coupling to the problem of complete mixability and developed a method for restoring the marginal mass lost when unsuccessful configurations are discarded. The AI system also contributed to writing and debugging the Lean~4 formalization, checking selected estimates and references, and drafting the manuscript. The two main research sessions used the model \texttt{gpt-6.3-astra}.
+
+\noindent The work awaits independent mathematical review. The authors, Qiyu Fang and Mingxuan Wu, directed this project and take responsibility for its content.\par
+\endgroup
+
+\clearpage
+\pdfbookmark[1]{References}{references}
+\begingroup
+\small\setstretch{1.03}
+\setlength{\bibsep}{4pt plus 0.3pt minus 0.5pt}
+
+\begin{thebibliography}{99}
+\raggedright\interlinepenalty=10000
+
+\bibitem[Ambrosio and Gigli(2013)]{AG}
+L. Ambrosio and N. Gigli, A user's guide to optimal transport, in B. Piccoli and M. Rascle (eds.), \emph{Modelling and Optimisation of Flows on Networks}, Lecture Notes in Mathematics, vol.~2062, pp.~1--155. Springer (2013). \href{https://doi.org/10.1007/978-3-642-32160-3_1}{doi:10.1007/978-3-642-32160-3\_1}.
+
+\bibitem[Balasubramanian and Kasiviswanathan(2026)]{BK}
+K. Balasubramanian and S. Kasiviswanathan, A dimension-free bound on the Poincar\'e constant of isotropic log-concave measures, preprint (2026), \href{https://arxiv.org/abs/2610.07728v3}{arXiv:2610.07728v3}.
+
+\bibitem[Bizeul et al.(2026)Bizeul, Klartag and Lehec]{BKL}
+P. Bizeul, B. Klartag and J. Lehec, Presenting a proof of the Kannan--Lov\'asz--Simonovits conjecture, preprint (2026), \href{https://arxiv.org/abs/2610.05474v2}{arXiv:2610.05474v2}.
+
+\bibitem[Boulden(2026)]{BouldenPlane}
+T. Boulden, Complete mixability of centrally symmetric planar convex bodies, Zenodo preprint, 10 December 2026. \href{https://doi.org/10.5281/zenodo.25027076}{doi:10.5281/zenodo.25027076}.
+
+\bibitem[Boulden(2026)]{BouldenDim}
+T. Boulden, Complete mixability of uniform distributions on centrally symmetric convex bodies, Zenodo preprint, 10 December 2026. \href{https://doi.org/10.5281/zenodo.25053084}{doi:10.5281/zenodo.25053084}.
+
+\bibitem[Courtade et al.(2019)Courtade, Fathi and Pananjady]{CFP}
+T. A. Courtade, M. Fathi and A. Pananjady, Existence of Stein kernels under a spectral gap, and discrepancy bounds, \emph{Annales de l'Institut Henri Poincar\'e, Probabilit\'es et Statistiques} \textbf{55} (2019), no.~2, 777--790. \href{https://doi.org/10.1214/18-AIHP898}{doi:10.1214/18-AIHP898}.
+
+\bibitem[Di Marino et al.(2017)Di Marino, Gerolin and Nenna]{DMGN}
+S. Di Marino, A. Gerolin and L. Nenna, Optimal transportation theory with repulsive costs, in M. Bergounioux et al. (eds.), \emph{Topological Optimization and Optimal Transport: In the Applied Sciences}, pp.~204--256. De Gruyter (2017). \href{https://doi.org/10.1515/9783110430417-010}{doi:10.1515/9783110430417-010}.
+
+\bibitem[Fathi(2019)]{Fathi}
+M. Fathi, Stein kernels and moment maps, \emph{Annals of Probability} \textbf{47} (2019), no.~4, 2172--2185. \href{https://doi.org/10.1214/18-AOP1305}{doi:10.1214/18-AOP1305}.
+
+\bibitem[Gaffke and R\"uschendorf(1981)]{GR}
+N. Gaffke and L. R\"uschendorf, On a class of extremal problems in statistics, \emph{Mathematische Operationsforschung und Statistik, Series Optimization} \textbf{12} (1981), no.~1, 123--135. \href{https://doi.org/10.1080/02331938108842712}{doi:10.1080/02331938108842712}.
+
+\bibitem[Giannopoulos and Tziotziou(2026)]{GT}
+A. Giannopoulos and N. Tziotziou, Moments of the Cram\'er transform of log-concave probability measures, \emph{Journal of Functional Analysis} \textbf{290} (2026), no.~10, 111423. \href{https://doi.org/10.1016/j.jfa.2026.111423}{doi:10.1016/j.jfa.2026.111423}.
+
+\bibitem[Gr\"unbaum(1960)]{Grunbaum}
+B. Gr\"unbaum, Partitions of mass-distributions and of convex bodies by hyperplanes, \emph{Pacific Journal of Mathematics} \textbf{10} (1960), no.~4, 1257--1261. \href{https://doi.org/10.2140/pjm.1960.10.1257}{doi:10.2140/pjm.1960.10.1257}.
+
+\bibitem[Grunspan(2026)]{Grunspan}
+C. Grunspan, M\'elanges complets de lois uniformes sur les quadrilat\`eres convexes, Zenodo preprint, 8 December 2026. \href{https://doi.org/10.5281/zenodo.24974129}{doi:10.5281/zenodo.24974129}.
+
+\bibitem[Huang et al.(2019)Huang, Slomka and Werner]{HSW}
+H. Huang, B. A. Slomka and E. M. Werner, Ulam floating bodies, \emph{Journal of the London Mathematical Society} \textbf{100} (2019), no.~2, 425--446. \href{https://doi.org/10.1112/jlms.12226}{doi:10.1112/jlms.12226}.
+
+\bibitem[Kannan et al.(1995)Kannan, Lov\'asz and Simonovits]{KLS}
+R. Kannan, L. Lov\'asz and M. Simonovits, Isoperimetric problems for convex bodies and a localization lemma, \emph{Discrete \& Computational Geometry} \textbf{13} (1995), no.~3--4, 541--559. \href{https://doi.org/10.1007/BF02574061}{doi:10.1007/BF02574061}.
+
+\bibitem[Klartag(2023)]{Klartag}
+B. Klartag, Logarithmic bounds for isoperimetry and slices of convex sets, \emph{Ars Inveniendi Analytica} (2023), Paper No.~4, 1--17. \href{https://doi.org/10.15781/jsjy-0b06}{doi:10.15781/jsjy-0b06}.
+
+\bibitem[Koshevoy and Mosler(1997)]{KM}
+G. Koshevoy and K. Mosler, Zonoid trimming for multivariate distributions, \emph{Annals of Statistics} \textbf{25} (1997), no.~5, 1998--2017. \href{https://doi.org/10.1214/aos/1069362382}{doi:10.1214/aos/1069362382}.
+
+\bibitem[Kulhia(2026)]{Kulhia}
+J. Kulhia, Explicit complete and joint mixes for monotone, concave and unimodal densities, with convex bodies, Zenodo preprint, version 2, 19 December 2026. \href{https://doi.org/10.5281/zenodo.25421222}{doi:10.5281/zenodo.25421222}.
+
+\bibitem[Kulik and Tymoshkevych(2013)]{KT}
+A. M. Kulik and T. D. Tymoshkevych, Lift zonoid and barycentric representation on a Banach space with a cylinder measure, \emph{Lithuanian Mathematical Journal} \textbf{53} (2013), no.~2, 181--195. \href{https://doi.org/10.1007/s10986-013-9202-z}{doi:10.1007/s10986-013-9202-z}.
+
+\bibitem[Ledoux et al.(2015)Ledoux, Nourdin and Peccati]{LNP}
+M. Ledoux, I. Nourdin and G. Peccati, Stein's method, logarithmic Sobolev and transport inequalities, \emph{Geometric and Functional Analysis} \textbf{25} (2015), no.~1, 256--306. \href{https://doi.org/10.1007/s00039-015-0312-0}{doi:10.1007/s00039-015-0312-0}.
+
+\bibitem[Letwin(2026)]{Letwin}
+B. Letwin, The KLS constant is $O(\log^{1/4}n)$, preprint (2026), \href{https://arxiv.org/abs/2607.24164v1}{arXiv:2607.24164v1}.
+
+\bibitem[Lin et al.(2026)Lin, Liu and Xiong]{Lin}
+C. Lin, Y.-D. Liu and G. Xiong, An affirmative solution to the generalized Busemann--Petty problem with subspace dimensions 2 and 3, preprint (2026), \href{https://arxiv.org/abs/2608.05621v2}{arXiv:2608.05621v2}.
+
+\bibitem[Liu(2020)]{Liu}
+Y. Liu, The Poincar\'e inequality and quadratic transportation-variance inequalities, \emph{Electronic Journal of Probability} \textbf{25} (2020), 1--16. \href{https://doi.org/10.1214/19-EJP403}{doi:10.1214/19-EJP403}.
+
+\bibitem[Peyre(2018)]{Peyre}
+R. Peyre, Comparison between $W_2$ distance and $\dot H^{-1}$ norm, and localization of Wasserstein distance, \emph{ESAIM: Control, Optimisation and Calculus of Variations} \textbf{24} (2018), no.~4, 1489--1501. \href{https://doi.org/10.1051/cocv/2017050}{doi:10.1051/cocv/2017050}.
+
+\bibitem[Puccetti et al.(2012)Puccetti, Wang and Wang]{PWW}
+G. Puccetti, B. Wang and R. Wang, Advances in complete mixability, \emph{Journal of Applied Probability} \textbf{49} (2012), no.~2, 430--440. \href{https://doi.org/10.1239/jap/1339878796}{doi:10.1239/jap/1339878796}.
+
+\bibitem[R\"uschendorf and Uckelmann(2002)]{RU}
+L. R\"uschendorf and L. Uckelmann, Variance minimization and random variables with constant sum, in C. M. Cuadras, J. Fortiana and J. A. Rodriguez-Lallena (eds.), \emph{Distributions with Given Marginals and Statistical Modelling}, pp.~211--222. Kluwer (2002). \href{https://doi.org/10.1007/978-94-017-0061-0_22}{doi:10.1007/978-94-017-0061-0\_22}.
+
+\bibitem[Shmalo(2026)]{Shmalo}
+Y. Shmalo, A linear bound for complete mixability of convex bodies, Zenodo preprint, 17 December 2026. \href{https://doi.org/10.5281/zenodo.25308811}{doi:10.5281/zenodo.25308811}.
+
+\bibitem[Shmalo(2026)]{Projection}
+Y. Shmalo, Line projections do not determine complete mixability, Zenodo preprint, 22 November 2026. \href{https://doi.org/10.5281/zenodo.24432310}{doi:10.5281/zenodo.24432310}.
+
+\bibitem[Song and Zhang(2026)]{SZ}
+Z. Song and X. Zhang, An $O(1)$ bound for the KLS constant, preprint (2026), \href{https://arxiv.org/abs/2610.01447v3}{arXiv:2610.01447v3}.
+
+\bibitem[Strassen(1965)]{Strassen}
+V. Strassen, The existence of probability measures with given marginals, \emph{Annals of Mathematical Statistics} \textbf{36} (1965), no.~2, 423--439. \href{https://doi.org/10.1214/aoms/1177700153}{doi:10.1214/aoms/1177700153}.
+
+\bibitem[Wang and Wang(2011)]{WW11}
+B. Wang and R. Wang, The complete mixability and convex minimization problems with monotone marginal densities, \emph{Journal of Multivariate Analysis} \textbf{102} (2011), no.~10, 1344--1360. \href{https://doi.org/10.1016/j.jmva.2011.05.002}{doi:10.1016/j.jmva.2011.05.002}.
+
+\bibitem[Wang and Wang(2016)]{WW16}
+B. Wang and R. Wang, Joint mixability, \emph{Mathematics of Operations Research} \textbf{41} (2016), no.~3, 808--826. \href{https://doi.org/10.1287/moor.2015.0755}{doi:10.1287/moor.2015.0755}.
+
+\bibitem[Wang(2015)]{Wang}
+R. Wang, Current open questions in complete mixability, \emph{Probability Surveys} \textbf{12} (2015), 13--32. \href{https://doi.org/10.1214/14-PS250}{doi:10.1214/14-PS250}.
+
+\bibitem[Zhao(2026)]{Zhao}
+H. Zhao, Dimension-free KLS bounds in Lean: Poincar\'e constant 14, Lean 4 formalisation, version 3.0.0, theorem \texttt{KLS14.poincare14} (2026). \href{https://doi.org/10.5281/zenodo.23516248}{doi:10.5281/zenodo.23516248}.
+
+\bibitem[Zheng(2026)]{Zheng}
+Z. Zheng, Proper agnostic learning of affine halfspaces under log-concave marginals, preprint (2026), \href{https://arxiv.org/abs/2611.04344v1}{arXiv:2611.04344v1}.
+\end{thebibliography}
+\endgroup
+\end{document}
